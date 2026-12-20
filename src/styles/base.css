@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Nunito Sans Variable', sans-serif;
+  --font-titre: 'Manrope Variable', sans-serif;
+  --color-espoir: #2e7d32;
+  --color-serenite: #0288d1;
+  --color-dignite: #7b1fa2;
+  --color-creme: #f9fbe7;
+  --color-foret: #124932;
+  --color-encre: #122f26;
+  --color-menthe: #b9ec8b;
+}
+@layer base {
+  html {
+    scroll-padding-top: 9rem;
+  }
+  body {
+    color: var(--color-encre);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.68;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-serenite);
+    outline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+  }
+  h2 {
+    font-size: clamp(1.9rem, 3vw, 3.2rem);
+  }
+  h3 {
+    font-size: 1.45rem;
+  }
+  .conteneur {
+    width: min(88%, 1280px);
+    margin-inline: auto;
+  }
+  @media (max-width: 640px) {
+    .conteneur {
+      width: 89%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

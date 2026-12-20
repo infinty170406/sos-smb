@@ -1,45 +1,48 @@
-/* Le premier bandeau conserve la photo entière sur mobile et les visages dégagés sur ordinateur. */
-#main .section-strongminds-hero:first-child .block-strongminds-hero {
-  background-position: right top !important;
-  background-repeat: no-repeat !important;
-  background-size: cover !important;
-  background-color: #174b35;
+/* Le cadrage corrigé reste réservé aux ordinateurs et tablettes.
+   Sur téléphone, la capture conserve ses styles de référence. */
+@media (min-width: 768px) {
+  #main .section-strongminds-hero:first-child .block-strongminds-hero {
+    background-position: right top !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-color: #174b35;
+  }
+
+  #main .section-strongminds-hero:first-child .hero-gradient-wrap {
+    background: linear-gradient(90deg, rgb(16 51 35 / 88%) 0%, rgb(16 51 35 / 55%) 30%, transparent 63%) !important;
+    mix-blend-mode: normal !important;
+    pointer-events: none;
+  }
+
+  #main .section-strongminds-hero:first-child .main-text {
+    display: block;
+    max-width: min(44%, 560px);
+    min-height: 0;
+  }
+
+  #main .section-strongminds-hero:first-child .main-text > p:nth-child(-n+3) {
+    display: none;
+  }
+
+  #main .section-strongminds-hero:first-child .main-text p,
+  #main .section-strongminds-hero:first-child .side-text p {
+    text-align: left !important;
+  }
+
+  #main .section-strongminds-hero:first-child .main-text .font-size-70 {
+    font-size: clamp(2.5rem, 4.6vw, 4.375rem) !important;
+    line-height: 1.08;
+  }
+
+  #main .section-strongminds-hero:first-child .side-text {
+    left: max(60px, calc((100% - 1320px) / 2));
+    right: auto !important;
+    bottom: 70px;
+    max-width: min(40%, 510px);
+  }
 }
 
-#main .section-strongminds-hero:first-child .hero-gradient-wrap {
-  background: linear-gradient(90deg, rgb(16 51 35 / 88%) 0%, rgb(16 51 35 / 55%) 30%, transparent 63%) !important;
-  mix-blend-mode: normal !important;
-  pointer-events: none;
-}
-
-#main .section-strongminds-hero:first-child .main-text {
-  display: block;
-  max-width: min(44%, 560px);
-  min-height: 0;
-}
-
-#main .section-strongminds-hero:first-child .main-text > p:nth-child(-n+3) {
-  display: none;
-}
-
-#main .section-strongminds-hero:first-child .main-text p,
-#main .section-strongminds-hero:first-child .side-text p {
-  text-align: left !important;
-}
-
-#main .section-strongminds-hero:first-child .main-text .font-size-70 {
-  font-size: clamp(2.5rem, 4.6vw, 4.375rem) !important;
-  line-height: 1.08;
-}
-
-#main .section-strongminds-hero:first-child .side-text {
-  left: max(60px, calc((100% - 1320px) / 2));
-  right: auto !important;
-  bottom: 70px;
-  max-width: min(40%, 510px);
-}
-
-@media (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   #main .section-strongminds-hero:first-child .block-strongminds-hero {
     box-sizing: border-box;
     height: auto !important;

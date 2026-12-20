@@ -1,6 +1,5 @@
 import { createElement, useLayoutEffect } from 'react';
 import { convertirAttributs } from './attributs';
-import { ActionsSoutien, SoutenirAssociation } from './ActionsSoutien';
 
 // Les conteneurs et les sections appartiennent à React. Le contenu interne des
 // sections reste issu de la capture pendant cette première étape de migration.
@@ -53,16 +52,7 @@ function initialiserInteractions(documentCapture) {
 
 export function Capture({ documentCapture }) {
   useLayoutEffect(() => initialiserInteractions(documentCapture), [documentCapture]);
-  const blocs = Array.from(documentCapture.body.children)
+  return Array.from(documentCapture.body.children)
     .filter((element) => element.localName !== 'script')
-    .flatMap((element, index) => [
-      <Bloc key={element.id || index} element={element} />,
-      ...(element.localName === 'main' ? [<SoutenirAssociation key="soutenir" />] : []),
-    ]);
-  return (
-    <>
-      <ActionsSoutien />
-      {blocs}
-    </>
-  );
+    .map((element, index) => <Bloc key={element.id || index} element={element} />);
 }

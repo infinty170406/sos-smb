@@ -36,10 +36,8 @@ Le fichier contient encore des styles et scripts historiques ainsi que des liens
 
 Les tests vérifient la conservation de la capture et la compilation. Une comparaison visuelle dans un navigateur reste nécessaire pour valider chaque interaction après migration. Vérifier les droits de réutilisation avant publication publique.
 
-## Direction artistique SOS SMB
+## Logo SOS SMB
 
-L’identité visuelle de l’accueil est appliquée par `src/styles/direction-artistique.css` et `src/contenus/appliquerIdentiteVisuelle.js`. Le logo fourni est utilisé dans les menus, le pied de page et l’icône du navigateur. La palette privilégie les verts, les fonds clairs et une typographie lisible.
+La composition visuelle de référence est rétablie. Le logo SOS SMB actuel reste affiché dans les menus, le pied de page et l’icône du navigateur. Les textes français sont conservés.
 
-L’accès téléphonique reste visible et le bouton WhatsApp utilise le numéro indiqué dans le cahier des charges. Une courte animation d’ouverture respecte la préférence de réduction des animations.
-
-Les images `ecoute.webp` et `groupe.webp` sont des illustrations provisoires. Elles doivent être remplacées par des photos autorisées des activités de SOS SMB. La vidéo de référence est remplacée par un emplacement d’attente. Les autres liens historiques restent à raccorder aux pages de l’association.
+Les médias de référence peuvent encore représenter StrongMinds. Ils sont à remplacer par des médias autorisés de SOS SMB avant publication.

@@ -6,6 +6,7 @@ import { telephones, appel, whatsapp, courriels, operateurs, reseaux } from '../
 import { demonstration, envoyerMessage, modifierMention, proposerTemoignage } from '../services/api';
 import type { Article, Membre, Photo, Temoignage } from '../services/modeles';
 import type { SectionReference } from '../contenus/textesInterfaces';
+import { choisirPhotographie, illustrationPublication } from '../contenus/photographies';
 
 export type DonneesPubliques = {
   actualites: Article[]; ressources: Article[]; equipe: Membre[];
@@ -29,16 +30,19 @@ export function Questions() {
 export function Equipe({ equipe }: { equipe: Membre[] }) {
   if (!equipe.length) return <p>Les informations sur l’équipe seront publiées par l’association.</p>;
   return <>{equipe.map(membre => <ModeleReference key={membre.nom} contenu={{
-    modele: 'carte-equipe', titres: [membre.nom, membre.fonction], visuel: membre.image,
+    modele: 'carte-equipe', titres: [membre.nom, membre.fonction], visuel: membre.image || '/images/sos/profil-neutre.svg',
     actions: [{ libelle: membre.nom, vers: '/association#equipe' }],
   }} />)}</>;
 }
 
 export function Galerie({ galerie }: { galerie: Photo[] }) {
   if (!galerie.length) return <p>Les images de l’association seront publiées ici.</p>;
-  return <>{galerie.map((photo, i) => <ModeleReference key={i} contenu={{
-    modele: 'carte-galerie', titres: [photo.legende], textes: [photo.legende], visuel: photo.image,
-  }} slots={{ 'image-galerie': <img src={photo.image} alt={photo.legende} loading="lazy" /> }} />)}</>;
+  return <>{galerie.map((photo, i) => {
+    const image = illustrationPublication(photo.image, photo.legende, i);
+    return <ModeleReference key={i} contenu={{
+      modele: 'carte-galerie', titres: [photo.legende], textes: [photo.legende], visuel: image,
+    }} slots={{ 'image-galerie': <img src={image} alt={photo.legende} loading="lazy" /> }} />;
+  })}</>;
 }
 
 const programmes = [
@@ -48,10 +52,11 @@ const programmes = [
   ['Partenariats', 'Développer des actions avec les institutions.', '/programmes#partenariats'],
 ];
 export function Carrousel() {
-  return <>{programmes.map(([titre, texte, vers]) => <ModeleReference key={titre} contenu={{
+  const utilisations = new Map<string, number>();
+  return <>{programmes.map(([titre, texte, vers], index) => <ModeleReference key={titre} contenu={{
     modele: 'carte-carrousel', titres: [titre], textes: [texte],
     actions: [{ libelle: 'En savoir plus', vers }, { libelle: 'En savoir plus', vers }],
-    visuel: '/images/sos/atelier.webp',
+    visuel: choisirPhotographie(titre + ' ' + texte, utilisations, index),
   }} />)}</>;
 }
 
@@ -62,6 +67,7 @@ export function Catalogue({ type, donnees }: { type: 'actualites' | 'ressources'
   const liste = donnees[type];
   const choix = [...new Set([...(type === 'ressources' ? categories : []), ...liste.map(p => p.categorie)])];
   const resultats: Article[] = filtrerPublications(liste, recherche, categorie);
+  const utilisations = new Map<string, number>();
   function changer(cle: string, valeur: string) {
     const suivants = new URLSearchParams(params);
     if (valeur) suivants.set(cle, valeur); else suivants.delete(cle);
@@ -75,13 +81,14 @@ export function Catalogue({ type, donnees }: { type: 'actualites' | 'ressources'
       </select></label>
       <p role="status">{resultats.length} résultat{resultats.length === 1 ? '' : 's'}</p>
     </div>
-    <div className="all-posts archive-all-posts">{resultats.map(p => {
+    <div className="all-posts archive-all-posts">{resultats.map((p, index) => {
       const vers = '/' + type + '/' + p.id;
       return <ModeleReference key={p.id} contenu={{
         modele: 'carte-article', titres: [p.titre],
         textes: [p.resume + (type === 'ressources' ? ' · ' + tempsLecture(p) + ' min de lecture' : '')],
         actions: [{ libelle: 'Lire la suite', vers }, { libelle: 'Lire la suite', vers }],
-        visuel: p.image || '/images/sos/ecoute.webp',
+        visuel: p.image && !/^\/images\/(?:sos\/|groupe\.webp|ecoute\.webp)/.test(p.image)
+          ? p.image : choisirPhotographie(p.titre + ' ' + p.categorie, utilisations, index),
       }} />;
     })}</div>
   </>;

@@ -42,3 +42,16 @@ main .section-strongminds-two-column :is(.right-column-content, .left-column-con
     outline-offset: -12px;
   }
 }
+
+/* Lecteur local du bloc de présentation. */
+main .section-strongminds-video-block .video-top .video-left-link {
+  aspect-ratio: 16 / 9 !important;
+}
+main .section-strongminds-video-block .video-left-link video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #14271c;
+}

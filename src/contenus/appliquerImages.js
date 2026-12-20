@@ -1,45 +1,17 @@
-const visuels = {
-  ecoute: 'Illustration d’une conversation attentive',
-  jeunesse: 'Illustration d’un échange entre jeunes adultes',
-  formation: 'Illustration d’un atelier de formation',
-  communaute: 'Illustration d’une discussion communautaire',
-  accompagnement: 'Illustration d’un entretien de soutien',
-  emotions: 'Illustration d’un moment de réflexion personnelle',
-  famille: 'Illustration d’un échange en famille',
-  travail: 'Illustration d’une discussion au travail',
-  'bien-etre': 'Illustration d’une promenade en plein air',
-};
-
-const themes = [
-  [/travail|profession|collegue/, ['travail', 'formation']],
-  [/jeun|adolesc|scol|universit|etudiant/, ['jeunesse', 'formation']],
-  [/famill|parent|maternel|aidant|neonat/, ['famille', 'ecoute']],
-  [/stress|emotion|angoisse|anxiete|crise|depress/, ['emotions', 'ecoute', 'bien-etre']],
-  [/trauma|resilien|deuil|violence|abus/, ['accompagnement', 'ecoute']],
-  [/formati|educat|sensibilis|atelier|ressource|guide/, ['formation', 'jeunesse']],
-  [/commun|inclusion|discrimin|stigmati|droits|politique|migration/, ['communaute', 'formation']],
-  [/soutien|ecoute|psycholog|orientation|handicap/, ['ecoute', 'accompagnement']],
-  [/bien.etre|qualite de vie|climat|loisir|numerique/, ['bien-etre', 'emotions']],
-];
-
-export function choisirVisuel(titre) {
-  const texte = titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const choix = themes.find(([motif]) => motif.test(texte))?.[1] || ['communaute', 'ecoute', 'formation'];
-  const empreinte = Array.from(texte).reduce((total, lettre) => total + lettre.codePointAt(0), 0);
-  return choix[empreinte % choix.length];
-}
+import { choisirPhotographie } from './photographies';
 
 const sections = {
-  4: { fichier: 'sos/ecoute-portrait.webp', alt: visuels.accompagnement, largeur: 819, hauteur: 1024 },
-  5: { fichier: 'groupe.webp', alt: visuels.communaute, largeur: 1398, hauteur: 780 },
-  8: { fichier: 'ecoute.webp', alt: visuels.ecoute, largeur: 1200, hauteur: 627 },
-  9: { fichier: 'sos/ecoute.webp', alt: visuels.ecoute, largeur: 1320, hauteur: 784 },
-  10: { fichier: 'sos/atelier.webp', alt: visuels.formation, largeur: 1080, hauteur: 1080 },
+  4: ['/images/pexels/ecoute-01.webp', 'Photo illustrative d’une conversation'],
+  5: ['/images/pexels/communaute-03.webp', 'Photo illustrative d’un groupe en échange'],
+  8: ['/images/pexels/communaute-02.webp', 'Photo illustrative d’un groupe en échange'],
+  10: ['/images/pexels/formation-10.webp', 'Photo illustrative de jeunes réunis'],
 };
 
 export function appliquerImages(documentCapture, base = import.meta.env.BASE_URL) {
   const chemin = (fichier) => base + 'images/' + fichier;
   const blocs = Array.from(documentCapture.querySelectorAll('main .entry-content > section'));
+  const utilisations = new Map(Object.values(sections).map(([fichier]) => [fichier, 1]));
+  let position = 0;
 
   for (const bloc of blocs) {
     const index = blocs.indexOf(bloc);
@@ -55,30 +27,38 @@ export function appliquerImages(documentCapture, base = import.meta.env.BASE_URL
 
     for (const image of bloc.querySelectorAll('img')) {
       if (image.matches('.left-flourish, .right-flourish, .play-button')) continue;
+      if (bloc.matches('.section-strongminds-video-block')) continue;
       const carte = image.closest('.single-slide');
-      const sujet = carte && choisirVisuel(carte.querySelector('h3')?.textContent || '');
-      const visuel = sujet
-        ? { fichier: 'sos/' + sujet + '.webp', alt: visuels[sujet] }
+      const titre = carte?.querySelector('h3')?.textContent || '';
+      const visuel = carte
+        ? [choisirPhotographie(titre, utilisations, position++), 'Photographie illustrative sur le thème de la santé mentale']
         : sections[index];
       if (!visuel) continue;
-      image.setAttribute('src', chemin(visuel.fichier));
-      image.setAttribute('alt', visuel.alt);
+      image.setAttribute('src', base + visuel[0].replace(/^\//, ''));
+      image.setAttribute('alt', visuel[1]);
       for (const attribut of ['srcset', 'sizes', 'data-photo', 'data-src', 'data-srcset']) {
         image.removeAttribute(attribut);
       }
-      if (visuel.largeur) {
-        // Les dimensions de référence préservent les proportions de chaque emplacement.
-        image.setAttribute('width', String(visuel.largeur));
-        image.setAttribute('height', String(visuel.hauteur));
-        image.style.aspectRatio = visuel.largeur + ' / ' + visuel.hauteur;
-      }
+      image.removeAttribute('width');
+      image.removeAttribute('height');
+      image.style.aspectRatio = 'auto';
       image.style.objectFit = 'cover';
     }
   }
 
-  // Les anciennes vidéos ne correspondent pas aux nouvelles illustrations.
-  for (const lecteur of documentCapture.querySelectorAll('.video-left-link .rll-youtube-player, .video-left-link .play-button')) {
-    lecteur.remove();
+  // La vidéo fournie remplace le visuel du bloc « Écouter, accompagner, rétablir ».
+  for (const cadre of documentCapture.querySelectorAll('main .section-strongminds-video-block .video-left-link')) {
+    const video = documentCapture.createElement('video');
+    video.setAttribute('controls', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('preload', 'none');
+    video.setAttribute('poster', chemin('sos/presentation-sos-smb.webp'));
+    video.setAttribute('aria-label', 'Présentation vidéo de SOS SMB');
+    video.setAttribute('width', '960');
+    video.setAttribute('height', '540');
+    video.setAttribute('src', chemin('sos/presentation-sos-smb.mp4'));
+    video.textContent = 'Votre navigateur ne permet pas de lire cette vidéo.';
+    cadre.replaceChildren(video);
   }
 
   // Conserver les conteneurs et leurs styles sans rendre les images cliquables.

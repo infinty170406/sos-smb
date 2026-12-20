@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Profil sans photographie">
+  <rect width="480" height="480" fill="#dcebdc"/>
+  <circle cx="240" cy="172" r="78" fill="#8bb298"/>
+  <path d="M78 440c8-94 72-148 162-148s154 54 162 148" fill="#8bb298"/>
+</svg>

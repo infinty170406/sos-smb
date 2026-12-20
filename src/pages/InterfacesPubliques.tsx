@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { ModeleReference } from '../migration/ModeleReference';
 import { pagesReference, type SectionReference } from '../contenus/textesInterfaces';
+import { choisirPhotographie } from '../contenus/photographies';
 import {
   Carrousel, Catalogue, Contact, Don, Equipe, Galerie, Questions, PublicationActions,
   Reseaux, Temoignages, donneesInitiales, type DonneesPubliques,
@@ -19,6 +20,13 @@ const galerie: SectionReference[] = [
   { modele: 'multimedia-1' },
 ];
 const archive = (titre: string): SectionReference => ({ modele: 'archive', titres: [titre] });
+const bannieres = new Map([
+  ['/association', '/images/pexels/communaute-03.webp'],
+  ['/programmes', '/images/pexels/ecoute-03.webp'],
+  ['/ressources', '/images/pexels/formation-04.webp'],
+  ['/don', '/images/pexels/communaute-08.webp'],
+  ['/contact', '/images/pexels/ecoute-02.webp'],
+]);
 
 function EnveloppeArticle({ children }: { children: ReactNode }) {
   return <div id="content-wrapper">
@@ -31,6 +39,9 @@ function EnveloppeArticle({ children }: { children: ReactNode }) {
 }
 
 function PageStructuree({ chemin, donnees }: { chemin: string; donnees: DonneesPubliques }) {
+  const utilisations = new Map<string, number>();
+  const banniere = bannieres.get(chemin);
+  if (banniere) utilisations.set(banniere, 1);
   const type = chemin === '/ressources' ? 'ressources' : 'actualites';
   const slots: Record<string, ReactNode> = {
     equipe: <Equipe equipe={donnees.equipe} />,
@@ -43,7 +54,11 @@ function PageStructuree({ chemin, donnees }: { chemin: string; donnees: DonneesP
     temoignages: <Temoignages temoignages={donnees.temoignages} />,
   };
   function rendreSection(section: SectionReference, index: number) {
-      const contenu = { ...section };
+      const sujet = [titresPages[chemin], ...(section.titres || []), ...(section.textes || [])].join(' ');
+      const contenu = {
+        ...section,
+        visuel: index === 0 && banniere ? banniere : choisirPhotographie(sujet, utilisations, index),
+      };
       const cleTexte = chemin.slice(1);
       if (index === 0 && donnees.textes[cleTexte]) {
         if (chemin === '/contact' || chemin === '/mentions-legales' || chemin === '/confidentialite') contenu.textes = [donnees.textes[cleTexte], ...(section.textes || []).slice(1)];

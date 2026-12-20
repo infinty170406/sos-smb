@@ -1,3 +1,5 @@
+import { Association } from './pages/Association';
+import { Programmes } from './pages/Programmes';
 import { Contact } from './pages/Contact';
 import { Don } from './pages/Don';
 import { Mentions, Confidentialite } from './pages/Informations';
@@ -55,6 +57,8 @@ function Site({ aide, fermer }: { aide: boolean; fermer: () => void }) {
           <Route path="/don" element={<Don />} />
           <Route path="/mentions-legales" element={<Mentions />} />
           <Route path="/confidentialite" element={<Confidentialite />} />
+          <Route path="/association" element={<Association />} />
+          <Route path="/programmes" element={<Programmes />} />
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>

@@ -1,3 +1,4 @@
+import { Catalogue } from './publications/Catalogue';
 import { Association } from './pages/Association';
 import { Programmes } from './pages/Programmes';
 import { Contact } from './pages/Contact';
@@ -59,6 +60,14 @@ function Site({ aide, fermer }: { aide: boolean; fermer: () => void }) {
           <Route path="/confidentialite" element={<Confidentialite />} />
           <Route path="/association" element={<Association />} />
           <Route path="/programmes" element={<Programmes />} />
+          <Route
+            path="/actualites/:id?"
+            element={<Catalogue key="actualites" rubrique="actualites" />}
+          />
+          <Route
+            path="/ressources/:id?"
+            element={<Catalogue key="ressources" rubrique="ressources" />}
+          />
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>

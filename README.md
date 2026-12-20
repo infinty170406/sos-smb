@@ -45,3 +45,9 @@ Les médias de référence peuvent encore représenter StrongMinds. Ils sont à 
 ## Couleurs de l’interface
 
 Les bleus de la référence sont adaptés en vert par `src/contenus/couleursInterface.js`. Les sections principales utilisent `#287544`, les fonds foncés `#174B35` et les fonds clairs `#DCEBDC`. Les ornements SVG sont également adaptés. Le logo et les photographies restent inchangés.
+
+## Illustrations SOS SMB
+
+Les photos illustratives originales sont générées pour les thèmes de SOS SMB et stockées dans `public/images/sos`. Elles ne représentent pas des bénéficiaires ni des activités réelles de l’association. Elles pourront être remplacées par des photos autorisées.
+
+Les bannières, cadres, proportions et emplacements de la référence sont conservés. Les images et logos ne redirigent plus vers une autre page. Les anciens liens vidéo associés aux miniatures ont été retirés. Les liens textuels indépendants restent disponibles.

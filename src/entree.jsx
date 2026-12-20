@@ -5,6 +5,7 @@ import { Capture } from './migration/Capture';
 import { appliquerTextes } from './contenus/appliquerTextes';
 import { appliquerLogo } from './contenus/appliquerLogo';
 import { appliquerCouleurs } from './contenus/couleursInterface';
+import { appliquerImages } from './contenus/appliquerImages';
 import './styles/tailwind-migration.css';
 import './styles/logo-sos.css';
 
@@ -50,6 +51,7 @@ function Application() {
         appliquerTextes(document);
         appliquerLogo(document);
         appliquerCouleurs(document);
+        appliquerImages(document);
         definirDocument(document);
       })
       .catch((cause) => {

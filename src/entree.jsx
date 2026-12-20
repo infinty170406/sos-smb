@@ -8,6 +8,7 @@ import { appliquerCouleurs } from './contenus/couleursInterface';
 import { appliquerImages } from './contenus/appliquerImages';
 import './styles/tailwind-migration.css';
 import './styles/logo-sos.css';
+import './styles/cadrage-hero.css';
 
 class GardeErreur extends Component {
   state = { erreur: false };

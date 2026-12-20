@@ -156,7 +156,7 @@ a {
 }
 
 @media (max-width: 767px) {
-  .section-sos-hero:first-of-type .main-text {
+  .sos-pages .section-sos-hero:first-of-type .main-text {
     min-height: 300px;
   }
 }

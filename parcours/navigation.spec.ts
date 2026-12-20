@@ -144,14 +144,17 @@ test('Recherche, lecture et retour à l’accueil', async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
 test('Le bandeau et la palette restent adaptés aux trois formats', async ({ page }) => {
-  await page.goto('/');
   const bandeau = page.locator('#banniere-accueil');
   for (const width of [390, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await bandeau.waitFor();
+    await page.evaluate(() => document.fonts.ready);
     const panneau = await bandeau.evaluate((element) => {
       const texte = element.querySelector('.main-text')!;
       const style = getComputedStyle(texte.querySelector('.font-size-70')!.closest('p')!);
       return {
+        hauteur: element.getBoundingClientRect().height,
         photo: getComputedStyle(element).backgroundImage,
         alignement: style.textAlign,
         position: texte.getBoundingClientRect().top,
@@ -160,6 +163,9 @@ test('Le bandeau et la palette restent adaptés aux trois formats', async ({ pag
     });
     expect(panneau.photo).toContain('/images/sos/accueil.webp');
     expect(panneau.alignement).toBe(width === 390 ? 'right' : 'left');
+    // Hauteurs de référence avec les polices locales, à quelques pixels d’arrondi près.
+    const hauteur = width === 390 ? 561 : width === 820 ? 740 : 690;
+    expect(Math.abs(panneau.hauteur - hauteur)).toBeLessThan(5);
     if (width === 820) expect(panneau.position).toBeGreaterThan(450);
     if (width === 1440) expect(panneau.largeur).toBeLessThan(width / 2);
     await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(40, 117, 68)');

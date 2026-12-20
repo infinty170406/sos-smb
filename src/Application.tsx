@@ -1,3 +1,7 @@
+import { Contact } from './pages/Contact';
+import { Don } from './pages/Don';
+import { Mentions, Confidentialite } from './pages/Informations';
+import './styles/pages.css';
 import { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { Fournisseur, utiliserSite } from './commun/Contexte';
@@ -47,6 +51,10 @@ function Site({ aide, fermer }: { aide: boolean; fermer: () => void }) {
         )}
         <Routes>
           <Route path="/" element={<Accueil />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/don" element={<Don />} />
+          <Route path="/mentions-legales" element={<Mentions />} />
+          <Route path="/confidentialite" element={<Confidentialite />} />
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>

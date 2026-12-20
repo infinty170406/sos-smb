@@ -1,6 +1,6 @@
-# Reproduction de la capture StrongMinds
+# Migration de la capture StrongMinds
 
-La page d’accueil utilise directement le fichier HTML fourni, conservé octet pour octet dans `index.html`. Les styles, images, polices, textes et scripts intégrés sont ceux de cette capture. Les anciennes sources React SOS SMB restent dans `src` et ne sont plus chargées par cette page.
+Cette première étape utilise React 18, Vite et Tailwind CSS 4. La référence reste conservée dans `reference/StrongMinds_Accueil.html`.
 
 ## Démarrage
 
@@ -9,19 +9,27 @@ npm ci
 npm run dev
 ```
 
-Ouvrir l’adresse affichée par Vite.
-
-## Compilation et vérification
+## Vérification
 
 ```bash
 npm run verifier
 npm run preview
 ```
 
-La compilation copie le HTML dans `dist/index.html` sans transformation. Les tests vérifient son empreinte SHA-256 et l’égalité des fichiers source et compilé.
+## Organisation
 
-## Comportement de la capture
+- `src/entree.jsx` initialise React et charge la capture.
+- `src/migration/Capture.jsx` rend les conteneurs et les sections avec React. Le contenu interne des sections conserve provisoirement son HTML de référence.
+- `src/styles/tailwind-migration.css` fournit les utilités Tailwind préfixées `tw:`. Preflight est désactivé pour préserver les styles existants.
+- `vite.config.mjs` charge les styles de l’en-tête et fournit la capture aux composants.
+- `reference/StrongMinds_Accueil.html` conserve le fichier fourni sans modification.
 
-Les liens renvoient pour l’essentiel vers StrongMinds. Certains éléments interactifs et vidéos peuvent dépendre de services externes. La capture contient un mode hors ligne accessible avec `?offline=1` pour limiter les chargements de photos externes du carrousel. Les éléments absents du fichier ne peuvent pas être reproduits à partir de celui-ci.
+Les scripts de la capture sont initialisés après le rendu React. Le script du carrousel est adapté au chargement asynchrone. La conversion des interactions jQuery et des styles internes vers des composants React et des utilités Tailwind peut se faire section par section.
 
-Avant de rendre la reproduction publique, vérifier les droits de réutilisation des contenus, images et marques de StrongMinds.
+Les anciennes sources SOS SMB restent présentes dans `src` et `tests`. Elles ne sont pas chargées par cette page.
+
+## Limites
+
+Le fichier contient encore des styles et scripts historiques ainsi que des liens externes. Certaines photos du carrousel et les vidéos peuvent dépendre de services externes. Le paramètre `?offline=1` limite les chargements externes du carrousel.
+
+Les tests vérifient la conservation de la capture et la compilation. Une comparaison visuelle dans un navigateur reste nécessaire pour valider chaque interaction après migration. Vérifier les droits de réutilisation avant publication publique.

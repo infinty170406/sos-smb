@@ -8,11 +8,11 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/construire-reference.mjs",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run tests",
     "verifier": "npm run build && node --test tests-reference/capture.mjs && npm test",
-    "formater": "prettier --write src tests"
+    "formater": "prettier --write src tests vite.config.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.5",

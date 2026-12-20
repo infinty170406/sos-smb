@@ -46,3 +46,23 @@ describe('Contrat avec le site public', () => {
     expect(verifierOperateur('MTN', '+237 670 000 000', 'Exemple')).toHaveLength(1);
   });
 });
+
+it('valide les coordonnées gérées par l’association et refuse un lien WhatsApp détourné', () => {
+  const donnees = exemples((fr) => fr);
+  const coordonnees = {
+    telephones: ['670 069 084'],
+    courriels: ['test@example.org'],
+    whatsapp: 'https://wa.me/237670069084',
+    adresse: 'Yaoundé',
+  };
+  expect(validerContenus({ ...donnees, coordonnees })).toBe(true);
+  expect(
+    validerContenus({
+      ...donnees,
+      coordonnees: { ...coordonnees, whatsapp: 'https://example.org' },
+    }),
+  ).toBe(false);
+  expect(validerContenus({ ...donnees, coordonnees: { ...coordonnees, telephones: [] } })).toBe(
+    false,
+  );
+});

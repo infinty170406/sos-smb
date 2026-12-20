@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom';
 import { Component, useEffect, useState } from 'react';
 import { Capture } from './migration/Capture';
 import { appliquerTextes } from './contenus/appliquerTextes';
+import { appliquerIdentiteVisuelle } from './contenus/appliquerIdentiteVisuelle';
 import './styles/tailwind-migration.css';
+import './styles/direction-artistique.css';
 
 class GardeErreur extends Component {
   state = { erreur: false };
@@ -45,6 +47,7 @@ function Application() {
         const document = new DOMParser().parseFromString(html, 'text/html');
         if (!document.querySelector('main .entry-content')) throw new Error('Capture invalide');
         appliquerTextes(document);
+        appliquerIdentiteVisuelle(document);
         definirDocument(document);
       })
       .catch((cause) => {

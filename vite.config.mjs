@@ -11,6 +11,7 @@ function referenceHtml() {
   if (entete) {
     entete = entete
       .replace(/<title>[^<]*<\/title>/i, '<title>' + metadonnees.titre + '</title>')
+      .replace(/<link\b[^>]*\brel=["']icon["'][^>]*>/i, '<link rel="icon" type="image/jpeg" href="/images/logo.jpeg">')
       .replace(
         /(<meta name="description" content=")[^"]*(">)/i,
         (_, debut, fin) => debut + metadonnees.description + fin,

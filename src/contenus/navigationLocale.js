@@ -35,7 +35,7 @@ const destinations = {
 
 export function destinationLocale(adresse) {
   try {
-    const url = new URL(adresse);
+    const url = new URL(adresse, 'https://sos-smb.invalid');
     if (!/(^|\.)strongminds\.org$/i.test(url.hostname)) return null;
     const chemin = url.pathname.replace(/\/+$/, '') || '/';
     if (destinations[chemin]) return destinations[chemin];
@@ -52,6 +52,10 @@ export function destinationLocale(adresse) {
 export function appliquerNavigationLocale(documentCapture) {
   for (const lien of documentCapture.querySelectorAll('a[href]')) {
     const adresse = lien.getAttribute('href');
+    if (/^mailto:.*strong[\s-]*minds/i.test(adresse)) {
+      lien.setAttribute('href', 'mailto:sos.smb5@gmail.com');
+      continue;
+    }
     if (lien.closest('.single-slide')) {
       lien.setAttribute('href', '/actualites');
       lien.removeAttribute('target');

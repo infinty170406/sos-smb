@@ -83,6 +83,8 @@ export function appliquerImages(documentCapture, base = import.meta.env.BASE_URL
 
   // Conserver les conteneurs et leurs styles sans rendre les images cliquables.
   for (const lien of documentCapture.querySelectorAll('a:has(img)')) {
+    // Les logos permettent de revenir à l’accueil.
+    if (lien.querySelector('img.logo, img.footer-logo')) continue;
     for (const attribut of ['href', 'target', 'rel', 'onclick', 'tabindex', 'role']) {
       lien.removeAttribute(attribut);
     }

@@ -1,5 +1,6 @@
 import { createElement, Fragment, type CSSProperties, type ReactNode } from 'react';
 import { recolorerCss } from '../contenus/couleursInterface.js';
+import { remplacerMarqueSite } from '../contenus/navigationSite.js';
 import type { SectionReference } from '../contenus/textesInterfaces';
 import modelesJSON from '../contenus/modelesReference.json';
 import ornementDroit from '../assets/ornement-droit.svg';
@@ -112,7 +113,7 @@ function repartir(noeud: Noeud, chemin: string, valeur: string) {
 
 function rendre(noeud: Noeud, contexte: Contexte, chemin: string, substitutions: Record<string, string>): ReactNode {
   if (noeud.slot) return <Fragment key={chemin}>{contexte.slots?.[noeud.slot] ?? null}</Fragment>;
-  if (noeud.texte !== undefined) return substitutions[chemin] ?? noeud.texte;
+  if (noeud.texte !== undefined) return remplacerMarqueSite(substitutions[chemin] ?? noeud.texte);
   if (noeud.css !== undefined) {
     return <style key={chemin} dangerouslySetInnerHTML={{ __html: cssLocal(noeud.css, contexte.contenu.visuel) }} />;
   }

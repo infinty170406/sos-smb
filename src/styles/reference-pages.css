@@ -1,6 +1,12 @@
 /* Les classes de disposition et les points de rupture proviennent des références.
    Ces règles assurent les interactions sans le JavaScript du site source. */
 .sos-accueil-masque { display: none !important; }
+/* Le menu de bureau reste utilisable au clavier. */
+#linkbar ul.nav-list > li:focus-within > ul.sub-menu {
+  opacity: 1 !important;
+  z-index: 5 !important;
+  pointer-events: auto;
+}
 .sos-carrousel-reference { gap: 24px; scroll-snap-type: x proximity; }
 .sos-carrousel-reference > .single-slide {
   flex: 0 0 calc((100% - 48px) / 3);

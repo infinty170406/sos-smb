@@ -8,6 +8,13 @@ export function appliquerLogo(documentCapture) {
     image.removeAttribute('sizes');
     image.setAttribute('alt', 'SOS Santé Mentale et Bien-Être pour Tous');
     image.classList.add('logo-sos');
+    const lien = image.closest('a');
+    if (lien) {
+      lien.setAttribute('href', '/');
+      lien.setAttribute('aria-label', 'SOS SMB — Accueil');
+      lien.removeAttribute('target');
+      lien.removeAttribute('rel');
+    }
   }
 
   // Les appels au don restent dirigés vers les coordonnées de SOS SMB.

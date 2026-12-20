@@ -1,65 +1,44 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite';
-import react from '@vitejs/plugin-react';
-import tailwind from '@tailwindcss/vite';
+import { defineConfig, type Plugin } from 'vite';
+import { createReadStream } from 'node:fs';
+import { resolve } from 'node:path';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 
-// Le site de développement ne doit pas apparaître dans les résultats de recherche.
-function referencement(env: Record<string, string>): Plugin {
-  const domaine = env.VITE_URL_SITE?.trim().replace(/\/$/, '');
-  const publiable = Boolean(
-    env.VITE_API_URL?.trim() && domaine && /^https:\/\/[^/]+$/.test(domaine),
-  );
-  const pages = [
-    '/',
-    '/association',
-    '/programmes',
-    '/actualites',
-    '/ressources',
-    '/don',
-    '/contact',
-    '/mentions-legales',
-    '/confidentialite',
-  ];
+// Servir la capture sans transformation HTML ni injection du client Vite.
+function servirCapture(fichier: string) {
+  return (req: IncomingMessage, res: ServerResponse, suite: () => void) => {
+    const chemin = (req.url || '/').split('?')[0];
+    if (!['/', '/index.html'].includes(chemin) || !['GET', 'HEAD'].includes(req.method || '')) {
+      suite();
+      return;
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache');
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    const flux = createReadStream(fichier);
+    flux.on('error', () => {
+      if (!res.headersSent) res.statusCode = 500;
+      res.end();
+    });
+    flux.pipe(res);
+  };
+}
+
+function captureLocale(): Plugin {
   return {
-    name: 'referencement-sos-smb',
-    apply: 'build',
-    transformIndexHtml() {
-      return publiable
-        ? []
-        : [
-            {
-              tag: 'meta',
-              attrs: { name: 'robots', content: 'noindex,nofollow' },
-              injectTo: 'head',
-            },
-          ];
+    name: 'capture-html-strongminds',
+    configureServer(serveur) {
+      serveur.middlewares.use(servirCapture(resolve(serveur.config.root, 'index.html')));
     },
-    generateBundle() {
-      const xml =
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        (publiable
-          ? pages
-              .map(
-                (chemin) =>
-                  '  <url><loc>' +
-                  domaine!.replaceAll('&', '&amp;').replaceAll('<', '&lt;') +
-                  chemin +
-                  '</loc></url>',
-              )
-              .join('\n')
-          : '') +
-        '\n</urlset>\n';
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml });
-      // Autoriser la lecture du noindex par les moteurs même dans le mode démonstration.
-      this.emitFile({
-        type: 'asset',
-        fileName: 'robots.txt',
-        source: publiable
-          ? 'User-agent: *\nAllow: /\nSitemap: ' + domaine + '/sitemap.xml\n'
-          : 'User-agent: *\nAllow: /\n',
-      });
+    configurePreviewServer(serveur) {
+      serveur.middlewares.use(servirCapture(resolve(serveur.config.root, serveur.config.build.outDir, 'index.html')));
     },
   };
 }
-export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwind(), referencement(loadEnv(mode, '.', 'VITE_'))],
-}));
+
+export default defineConfig({
+  appType: 'custom',
+  plugins: [captureLocale()],
+});

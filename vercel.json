@@ -3,6 +3,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!assets/|images/|robots.txt|sitemap.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|images/|polices/|robots.txt|sitemap.xml).*)", "destination": "/index.html" }
   ]
 }

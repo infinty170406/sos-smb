@@ -48,7 +48,13 @@
   transform: scaleX(-1);
 }
 .voile-banniere {
-  background: linear-gradient(90deg, transparent 12%, rgba(8, 42, 29, 0.25) 40%, rgba(8, 42, 29, 0.86) 74%, #0b3526 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 12%,
+    rgba(8, 42, 29, 0.25) 40%,
+    rgba(8, 42, 29, 0.86) 74%,
+    #0b3526 100%
+  );
 }
 .accueil-reference .texte-principal {
   margin-left: auto;

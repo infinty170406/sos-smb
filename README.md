@@ -1,6 +1,6 @@
 # SOS SMB — Site public
 
-Frontend de SOS Santé Mentale et Bien-Être pour Tous. L’association accompagne les jeunes, les familles et les communautés au Cameroun. Le projet utilise React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide et React Router. Le design s’inspire de la composition éditoriale de StrongMinds et adopte la charte et le logo de SOS SMB.
+Frontend de SOS Santé Mentale et Bien-Être pour Tous. L’association accompagne les jeunes, les familles et les communautés au Cameroun. Le projet utilise React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide et React Router. L’accueil reprend les structures du HTML StrongMinds fourni, adaptées aux contenus et à la charte SOS SMB. Voir [la référence HTML](documentation/REFERENCE_HTML.md).
 
 ## Installation locale
 
@@ -24,17 +24,17 @@ Cette commande exécute les tests Vitest, le contrôle TypeScript strict et la c
 
 ## Organisation
 
-| Dossier | Responsabilité |
-| --- | --- |
-| src/commun | Navigation, pied de page, composants et contexte partagé. |
-| src/pages | Pages institutionnelles, contact, dons et informations légales. |
-| src/publications | Catalogue, recherche, galerie, mentions. |
-| src/contenus | Traductions, coordonnées et contenus éditoriaux provisoires. |
-| src/services | Modèles typés et seul point d’entrée des requêtes REST. |
-| src/styles | Charte graphique et styles responsive. |
-| public/images | Logo et visuels optimisés pour le web. |
-| tests | Vérifications locales des modèles, recherches et traductions. |
-| documentation | Contrat d’intégration et suivi du cahier des charges. |
+| Dossier          | Responsabilité                                                  |
+| ---------------- | --------------------------------------------------------------- |
+| src/commun       | Navigation, pied de page, composants et contexte partagé.       |
+| src/pages        | Pages institutionnelles, contact, dons et informations légales. |
+| src/publications | Catalogue, recherche, galerie, mentions.                        |
+| src/contenus     | Traductions, coordonnées et contenus éditoriaux provisoires.    |
+| src/services     | Modèles typés et seul point d’entrée des requêtes REST.         |
+| src/styles       | Charte graphique et styles responsive.                          |
+| public/images    | Logo et visuels optimisés pour le web.                          |
+| tests            | Vérifications locales des modèles, recherches et traductions.   |
+| documentation    | Contrat d’intégration et suivi du cahier des charges.           |
 
 Le site démarre en français. Le changement de langue est disponible dans l’en-tête. Les variables, fonctions, composants, commentaires et noms internes sont en français sans accents dans les identifiants. Les commits sont rédigés en français après chaque ensemble cohérent de modifications.
 

@@ -1,0 +1,6 @@
+/* Règles de structure extraites du HTML fourni, avec sélecteurs adaptés. */
+.accueil-reference .banniere { height:690px;position:relative; }
+.accueil-reference .contenu-banniere { position:relative;z-index:1;height:100%; }
+.accueil-reference .banniere { padding-top:50px; }
+.accueil-reference .texte-lateral { position:absolute;bottom:80px;max-width:370px;right:60px; }
+.accueil-reference .colonnes-divisees { display:flex;align-items:stretch;justify-content:stretch;text-align:center;font-size:22px; }

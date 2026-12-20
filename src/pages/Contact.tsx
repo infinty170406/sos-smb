@@ -11,41 +11,27 @@ export function Contact() {
   const [parametres] = useSearchParams();
   const [urgent, signaler] = useState(false);
   const motifs = [
-    ['aide', t('Aide', 'Support')],
+    ['aide', t('aide')],
     ['information', 'Information'],
-    ['benevolat', t('Bénévolat', 'Volunteering')],
-    ['don', t('Don', 'Donation')],
-    ['partenariat', t('Partenariat', 'Partnership')],
-    ['formation', t('Formation', 'Training')],
-    ['autre', t('Autre', 'Other')],
+    ['benevolat', t('benevolat')],
+    ['don', t('don')],
+    ['partenariat', t('partenariat')],
+    ['formation', t('formation')],
+    ['autre', t('autre')],
   ];
   const motif = parametres.get('motif') || '';
   return (
-    <Page
-      titre={t('Nous contacter', 'Contact us')}
-      intro={
-        contenus.textes.contact ||
-        t(
-          'Pour une réponse immédiate, privilégiez la ligne d’écoute. Le formulaire est destiné aux demandes qui peuvent attendre.',
-          'For immediate support, please call our listening line. Use the form for requests that can wait.',
-        )
-      }
-    >
+    <Page titre={t('contacter')} intro={contenus.textes.contact || t('introductionContact')}>
       <div className="colonnes">
         <aside className="espace">
           <Coordonnees />
           <div>
-            <h3>{t('Siège social', 'Head office')}</h3>
-            <p>
-              {t(
-                'Tam-Tam, Biyem-Assi, Yaoundé, Cameroun',
-                'Tam-Tam, Biyem-Assi, Yaoundé, Cameroon',
-              )}
-            </p>
+            <h3>{t('siege')}</h3>
+            <p>{t('adresse')}</p>
           </div>
           {reseaux.length > 0 && (
             <div>
-              <h3>{t('Réseaux sociaux', 'Social media')}</h3>
+              <h3>{t('reseaux')}</h3>
               {reseaux.map(([nom, lien]) => (
                 <a
                   className="block text-espoir"
@@ -61,10 +47,8 @@ export function Contact() {
           )}
           {contactTechnique && (
             <div>
-              <h3>{t('Contact technique', 'Technical contact')}</h3>
-              <p className="text-base">
-                {t('Pour signaler un problème sur le site uniquement.', 'For website issues only.')}
-              </p>
+              <h3>{t('contactTechnique')}</h3>
+              <p className="text-base">{t('indicationTechnique')}</p>
               <a className="lien" href={'mailto:' + contactTechnique}>
                 {contactTechnique}
               </a>
@@ -72,17 +56,11 @@ export function Contact() {
           )}
         </aside>
         <section>
-          <h2 className="mb-5">{t('Envoyer un message', 'Send a message')}</h2>
+          <h2 className="mb-5">{t('envoyerMessage')}</h2>
           <Formulaire
-            libelle={t('Envoyer', 'Send')}
-            consentement={t(
-              'J’accepte que SOS SMB utilise mes coordonnées pour répondre à ma demande.',
-              'I agree that SOS SMB may use my details to reply.',
-            )}
-            succes={t(
-              'Merci. Votre demande a été transmise à SOS SMB.',
-              'Thank you. Your request has been sent to SOS SMB.',
-            )}
+            libelle={t('envoyer')}
+            consentement={t('consentementContact')}
+            succes={t('confirmationContact')}
             envoyer={async (donnees) => {
               const lire = (cle: string) => String(donnees.get(cle) ?? '').trim();
               await envoyerMessage({
@@ -99,26 +77,26 @@ export function Contact() {
           >
             <div className="champs">
               <label>
-                {t('Nom', 'Name')}
+                {t('nom')}
                 <input name="nom" required maxLength={90} autoComplete="name" />
               </label>
               <label>
-                {t('Adresse e-mail', 'Email address')}
+                {t('courriel')}
                 <input name="courriel" type="email" required maxLength={254} autoComplete="email" />
               </label>
               <label>
-                {t('Téléphone (facultatif)', 'Phone (optional)')}
+                {t('telephone')}
                 <input name="telephone" type="tel" autoComplete="tel" maxLength={25} />
               </label>
               <label>
-                {t('Sujet', 'Subject')}
+                {t('sujet')}
                 <select
                   key={motif}
                   name="sujet"
                   required
                   defaultValue={motifs.some(([valeur]) => valeur === motif) ? motif : ''}
                 >
-                  <option value="">{t('Choisir un sujet', 'Choose a subject')}</option>
+                  <option value="">{t('choisirSujet')}</option>
                   {motifs.map(([valeur, texte]) => (
                     <option key={valeur} value={valeur}>
                       {texte}
@@ -134,10 +112,7 @@ export function Contact() {
                 rows={5}
                 maxLength={3000}
                 required
-                placeholder={t(
-                  'Évitez les informations médicales ou confidentielles.',
-                  'Avoid sharing medical or confidential information.',
-                )}
+                placeholder={t('conseilMessage')}
               />
             </label>
             <label className="case">
@@ -147,16 +122,11 @@ export function Contact() {
                 checked={urgent}
                 onChange={(e) => signaler(e.target.checked)}
               />
-              {t('Demande urgente', 'Urgent request')}
+              {t('urgence')}
             </label>
             {urgent && (
               <div className="avis space-y-3" role="alert">
-                <p>
-                  {t(
-                    'Ce formulaire ne garantit pas une réponse immédiate. Vous pouvez appeler dès maintenant.',
-                    'This form does not guarantee an immediate response. You can call now.',
-                  )}
-                </p>
+                <p>{t('avertissementUrgence')}</p>
                 <BoutonAide />
               </div>
             )}

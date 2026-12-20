@@ -16,11 +16,8 @@ import './styles/commun.css';
 function Introuvable() {
   const { t } = utiliserSite();
   return (
-    <Page
-      titre={t('Page introuvable', 'Page not found')}
-      intro={t('Vérifiez l’adresse ou revenez à l’accueil.', 'Check the address or return home.')}
-    >
-      <LienFleche vers="/">{t('Retour à l’accueil', 'Back home')}</LienFleche>
+    <Page titre={t('introuvable')} intro={t('indicationIntrouvable')}>
+      <LienFleche vers="/">{t('retourAccueil')}</LienFleche>
     </Page>
   );
 }
@@ -41,15 +38,15 @@ function Site({ aide, fermer }: { aide: boolean; fermer: () => void }) {
       <main id="contenu" tabIndex={-1} className="outline-none">
         {erreur && (
           <div className="p-4 bg-creme text-center" role="alert">
-            {t('Certains contenus sont indisponibles.', 'Some content is unavailable.')}{' '}
+            {t('indisponible')}{' '}
             <button className="lien" onClick={reessayer}>
-              {t('Réessayer', 'Try again')}
+              {t('reessayer')}
             </button>
           </div>
         )}
         {chargement && (
           <p className="sr-only" role="status">
-            {t('Chargement…', 'Loading…')}
+            {t('chargement')}
           </p>
         )}
         <Routes>
@@ -73,7 +70,7 @@ function Site({ aide, fermer }: { aide: boolean; fermer: () => void }) {
       </main>
       <PiedPage />
       {aide && (
-        <Fenetre titre={t('Besoin d’aide ?', 'Need help?')} fermer={fermer}>
+        <Fenetre titre={t('besoinAide')} fermer={fermer}>
           <Coordonnees />
         </Fenetre>
       )}

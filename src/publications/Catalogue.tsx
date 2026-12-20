@@ -33,7 +33,7 @@ function Lecture({
       <article className="espace max-w-3xl mx-auto">
         <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
           <Clock size={17} />
-          {tempsLecture(article)} {t('min de lecture', 'min read')} · {publierMeta(article, langue)}
+          {tempsLecture(article)} {t('duree')} · {publierMeta(article, langue)}
         </div>
         {article.image && (
           <img src={article.image} alt="" className="max-h-[420px] object-cover w-full" />
@@ -43,7 +43,7 @@ function Lecture({
         ))}
         {rubrique === 'actualites' ? <Mention article={article} /> : <BoutonAide />}
         <LienFleche vers={'/' + rubrique}>
-          {t('Retour à la rubrique', 'Back to section')} · {titre}
+          {t('retourRubrique')} · {titre}
         </LienFleche>
       </article>
     </Page>
@@ -56,30 +56,15 @@ export function Catalogue({ rubrique }: { rubrique: Rubrique }) {
   const [recherche, saisir] = useState('');
   const [categorie, choisir] = useState('');
   const actualites = rubrique === 'actualites';
-  const titre = actualites ? t('Actualités', 'News') : t('S’informer', 'Resources');
-  const introduction = actualites
-    ? t(
-        'Découvrez les initiatives, les événements et les histoires de SOS SMB.',
-        'Explore SOS SMB initiatives, events and stories.',
-      )
-    : t(
-        'Des articles et des outils pour mieux comprendre la santé mentale et accompagner vos proches.',
-        'Articles and tools to explore mental health and support loved ones.',
-      );
+  const titre = actualites ? t('actualites') : t('ressources');
+  const introduction = actualites ? t('introductionActualites') : t('introductionRessources');
   const articles = contenus[rubrique];
   if (id) {
     const article = articles.find((element) => element.id === id);
     if (article)
       return <Lecture key={article.id} article={article} rubrique={rubrique} titre={titre} />;
     return (
-      <Page
-        titre={titre}
-        intro={
-          chargement
-            ? t('Chargement…', 'Loading…')
-            : t('Cette publication est indisponible.', 'This publication is unavailable.')
-        }
-      >
+      <Page titre={titre} intro={chargement ? t('chargement') : t('publicationIndisponible')}>
         <LienFleche vers={'/' + rubrique}>{titre}</LienFleche>
       </Page>
     );
@@ -91,20 +76,20 @@ export function Catalogue({ rubrique }: { rubrique: Rubrique }) {
     <Page titre={titre} intro={contenus.textes[rubrique] || introduction}>
       <div className="flex flex-col sm:flex-row gap-4 sm:items-center mb-9">
         <input
-          aria-label={t('Rechercher', 'Search')}
-          placeholder={t('Rechercher un mot ou une expression…', 'Search by keyword…')}
+          aria-label={t('rechercher')}
+          placeholder={t('aideRecherche')}
           type="search"
           className="recherche max-w-lg"
           value={recherche}
           onChange={(e) => saisir(e.target.value)}
         />
         <select
-          aria-label={t('Catégorie', 'Category')}
+          aria-label={t('categorie')}
           className="recherche sm:max-w-64"
           value={selection}
           onChange={(e) => choisir(e.target.value)}
         >
-          <option value="">{t('Toutes les catégories', 'All categories')}</option>
+          <option value="">{t('toutesCategories')}</option>
           {categories.map((nom) => (
             <option key={nom} value={nom}>
               {nom}
@@ -114,12 +99,12 @@ export function Catalogue({ rubrique }: { rubrique: Rubrique }) {
       </div>
       <div role="status" className="text-base font-bold mb-6">
         {chargement
-          ? t('Chargement…', 'Loading…')
+          ? t('chargement')
           : erreur
             ? null
             : resultats.length === 0
-              ? t('Aucune publication trouvée.', 'No publications found.')
-              : t('Résultats', 'Results') + ' (' + resultats.length + ')'}
+              ? t('aucunResultat')
+              : t('resultats') + ' (' + resultats.length + ')'}
       </div>
       {!resultats.length && (recherche || selection) && (
         <button
@@ -129,7 +114,7 @@ export function Catalogue({ rubrique }: { rubrique: Rubrique }) {
             choisir('');
           }}
         >
-          {t('Effacer les filtres', 'Clear filters')}
+          {t('effacerFiltres')}
         </button>
       )}
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -156,7 +141,7 @@ export function Catalogue({ rubrique }: { rubrique: Rubrique }) {
                 {article.categorie} ·{' '}
                 {actualites && article.date
                   ? publierMeta(article, langue)
-                  : tempsLecture(article) + t(' min de lecture', ' min read')}
+                  : tempsLecture(article) + t('minutes')}
               </span>
               <h2 className="flex justify-between gap-4 text-2xl group-hover:text-espoir">
                 {article.titre}
@@ -172,7 +157,7 @@ export function Catalogue({ rubrique }: { rubrique: Rubrique }) {
         <Galerie />
       ) : (
         <aside className="avis flex items-center flex-wrap justify-between gap-5 mt-12">
-          <h3>{t('Envie de parler à quelqu’un ?', 'Want to talk to someone?')}</h3>
+          <h3>{t('envieParler')}</h3>
           <BoutonAide />
         </aside>
       )}

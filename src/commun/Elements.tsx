@@ -96,12 +96,7 @@ export function Fenetre({
       <div className="p-6 sm:p-9">
         <div className="flex items-start justify-between gap-4 mb-5">
           <h2 className="text-3xl">{titre}</h2>
-          <button
-            type="button"
-            className="fermer"
-            onClick={fermer}
-            aria-label={t('Fermer', 'Close')}
-          >
+          <button type="button" className="fermer" onClick={fermer} aria-label={t('fermer')}>
             <X />
           </button>
         </div>
@@ -114,8 +109,8 @@ export function Coordonnees() {
   const { t } = utiliserSite();
   return (
     <div className="coordonnees">
-      <h3>{t('Ligne d’écoute', 'Listening line')}</h3>
-      <p>{t('Tous les jours, 24 h/24', 'Every day, 24 hours a day')}</p>
+      <h3>{t('ligneEcoute')}</h3>
+      <p>{t('disponibilite')}</p>
       {telephones.map((numero) => (
         <a key={numero} href={appel(numero)}>
           <Phone size={19} />
@@ -124,7 +119,7 @@ export function Coordonnees() {
       ))}
       <a href={whatsapp} target="_blank" rel="noreferrer">
         <SymboleWhatsapp />
-        {t('Écrire sur WhatsApp', 'Chat on WhatsApp')}
+        {t('ecrireWhatsapp')}
       </a>
       {courriels.map((adresse) => (
         <a key={adresse} href={'mailto:' + adresse}>
@@ -140,7 +135,7 @@ export function BoutonAide() {
   return (
     <button className="bouton" onClick={montrerAide}>
       <Headphones size={21} />
-      {t('Besoin d’aide ?', 'Need help?')}
+      {t('besoinAide')}
     </button>
   );
 }

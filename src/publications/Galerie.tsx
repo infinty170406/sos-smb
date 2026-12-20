@@ -13,7 +13,7 @@ export function Galerie() {
   const photo = position !== null ? galerie[position] : null;
   return (
     <section className="mt-16">
-      <h2>{t('Galerie photos', 'Photo gallery')}</h2>
+      <h2>{t('galerie')}</h2>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 mt-7">
         {galerie.map((element, i) => (
           <button key={i} onClick={() => afficher(i)}>
@@ -27,7 +27,7 @@ export function Galerie() {
         ))}
       </div>
       {photo && position !== null && (
-        <Fenetre titre={t('Galerie photos', 'Photo gallery')} fermer={() => afficher(null)}>
+        <Fenetre titre={t('galerie')} fermer={() => afficher(null)}>
           <img
             src={photo.image}
             className="max-h-[52vh] w-full object-contain"
@@ -37,7 +37,7 @@ export function Galerie() {
           <div className="flex justify-between items-center">
             <button
               className="fermer"
-              aria-label={t('Photo précédente', 'Previous photo')}
+              aria-label={t('photoPrecedente')}
               onClick={() => afficher((position + galerie.length - 1) % galerie.length)}
             >
               <ArrowLeft />
@@ -46,7 +46,7 @@ export function Galerie() {
               {position + 1} / {galerie.length}
             </span>
             <button
-              aria-label={t('Photo suivante', 'Next photo')}
+              aria-label={t('photoSuivante')}
               className="fermer"
               onClick={() => afficher((position + 1) % galerie.length)}
             >

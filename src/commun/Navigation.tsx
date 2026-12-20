@@ -8,11 +8,11 @@ import { utiliserSite } from './Contexte';
 function utiliserLiens() {
   const { t } = utiliserSite();
   return [
-    ['/', t('Accueil', 'Home')],
-    ['/association', t('Qui sommes-nous ?', 'About us')],
-    ['/programmes', t('Programmes', 'Programs')],
-    ['/actualites', t('Actualités', 'News')],
-    ['/ressources', t('S’informer', 'Resources')],
+    ['/', t('accueil')],
+    ['/association', t('association')],
+    ['/programmes', t('programmes')],
+    ['/actualites', t('actualites')],
+    ['/ressources', t('ressources')],
     ['/contact', 'Contact'],
   ];
 }
@@ -35,7 +35,7 @@ export function Navigation() {
   return (
     <>
       <a className="evitement" href="#contenu">
-        {t('Aller au contenu', 'Skip to content')}
+        {t('eviterMenu')}
       </a>
       <header
         ref={entete}
@@ -55,8 +55,8 @@ export function Navigation() {
             <div className="flex items-center gap-3">
               <button onClick={montrerAide} className="flex items-center gap-2 font-extrabold">
                 <PhoneCall size={15} />
-                {t('Besoin d’aide ?', 'Need help?')}
-                <span className="disponible">{t('24h/24 et 7j/7', '24/7')}</span>
+                {t('besoinAide')}
+                <span className="disponible">{t('horaires')}</span>
               </button>
               <span className="separateur" />
               {telephones.map((numero, i) => (
@@ -77,7 +77,7 @@ export function Navigation() {
                 <ChevronDown size={14} />
                 <select
                   value={langue}
-                  aria-label={t('Choisir la langue', 'Choose language')}
+                  aria-label={t('choisirLangue')}
                   onChange={(e) => changerLangue(e.target.value === 'en' ? 'en' : 'fr')}
                 >
                   <option value="fr">Français</option>
@@ -93,19 +93,13 @@ export function Navigation() {
             className="declencheur"
             ref={boutonMenu}
             onClick={() => ouvrir(!ouvert)}
-            aria-label={
-              ouvert ? t('Fermer le menu', 'Close menu') : t('Ouvrir le menu', 'Open menu')
-            }
+            aria-label={ouvert ? t('fermerMenu') : t('ouvrirMenu')}
             aria-expanded={ouvert}
             aria-controls="navigation"
           >
             {ouvert ? <X /> : <Menu />}
           </button>
-          <nav
-            id="navigation"
-            className={ouvert ? 'ouvert' : ''}
-            aria-label={t('Navigation principale', 'Main navigation')}
-          >
+          <nav id="navigation" className={ouvert ? 'ouvert' : ''} aria-label={t('navigation')}>
             {liens.map(([vers, nom]) => (
               <NavLink key={vers} to={vers} onClick={() => ouvrir(false)}>
                 {nom}
@@ -114,14 +108,14 @@ export function Navigation() {
           </nav>
           <Link to="/don" className="bouton don">
             <Heart size={18} strokeWidth={2.3} />
-            {t('Faire un don', 'Donate')}
+            {t('faireDon')}
           </Link>
         </div>
       </header>
       <a
         className="whatsapp"
         href={whatsapp}
-        aria-label={t('Contacter SOS SMB sur WhatsApp', 'Contact SOS SMB on WhatsApp')}
+        aria-label={t('contacterWhatsapp')}
         target="_blank"
         rel="noreferrer"
       >
@@ -139,16 +133,11 @@ export function PiedPage() {
         <div className="grille-pied">
           <div>
             <Logo />
-            <p>
-              {t(
-                'SOS Santé Mentale et Bien-Être pour Tous',
-                'SOS Mental Health and Well-Being for All',
-              )}
-            </p>
-            <p>{t('Yaoundé, Cameroun', 'Yaoundé, Cameroon')}</p>
+            <p>{t('nomAssociation')}</p>
+            <p>{t('ville')}</p>
           </div>
           <div>
-            <h3>{t('Découvrir', 'Explore')}</h3>
+            <h3>{t('decouvrir')}</h3>
             {liens.slice(1, 5).map(([vers, nom]) => (
               <Link key={vers} to={vers}>
                 {nom}
@@ -156,13 +145,11 @@ export function PiedPage() {
             ))}
           </div>
           <div>
-            <h3>{t('Nous rejoindre', 'Join us')}</h3>
-            <Link to="/contact?motif=benevolat">{t('Devenir bénévole', 'Volunteer')}</Link>
-            <Link to="/contact?motif=partenariat">
-              {t('Proposer un partenariat', 'Become a partner')}
-            </Link>
-            <Link to="/don">{t('Faire un don', 'Donate')}</Link>
-            <Link to="/association#temoignages">{t('Témoigner', 'Share your story')}</Link>
+            <h3>{t('rejoindre')}</h3>
+            <Link to="/contact?motif=benevolat">{t('devenirBenevole')}</Link>
+            <Link to="/contact?motif=partenariat">{t('proposerPartenariat')}</Link>
+            <Link to="/don">{t('faireDon')}</Link>
+            <Link to="/association#temoignages">{t('temoigner')}</Link>
           </div>
           <div>
             <h3>Contact</h3>
@@ -171,7 +158,7 @@ export function PiedPage() {
                 +237 {numero}
               </a>
             ))}
-            <Link to="/contact">{t('Nous écrire', 'Write to us')}</Link>
+            <Link to="/contact">{t('ecrire')}</Link>
             {reseaux.map(([nom, lien]) => (
               <a key={nom} href={lien} rel="noreferrer" target="_blank">
                 {nom}
@@ -181,8 +168,8 @@ export function PiedPage() {
         </div>
         <div className="bas">
           <span>© {new Date().getFullYear()} SOS SMB</span>
-          <Link to="/mentions-legales">{t('Mentions légales', 'Legal notice')}</Link>
-          <Link to="/confidentialite">{t('Confidentialité', 'Privacy')}</Link>
+          <Link to="/mentions-legales">{t('mentions')}</Link>
+          <Link to="/confidentialite">{t('confidentialite')}</Link>
         </div>
       </div>
     </footer>

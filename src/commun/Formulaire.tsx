@@ -58,14 +58,7 @@ export function Formulaire({
         if (!attente) modifier('saisie');
       }}
     >
-      {demonstration && (
-        <p className="avis">
-          {t(
-            'Mode démonstration. Utilisez des données fictives. Aucun message ne sera transmis.',
-            'Demo mode. Use sample data. No message will be sent.',
-          )}
-        </p>
-      )}
+      {demonstration && <p className="avis">{t('modeDemo')}</p>}
       <fieldset disabled={attente} className="space-y-5 min-w-0">
         <input hidden tabIndex={-1} name="adresseSite" autoComplete="off" aria-hidden />
         {children}
@@ -74,33 +67,20 @@ export function Formulaire({
           <span>
             {consentement}{' '}
             <Link to="/confidentialite" target="_blank" className="underline text-espoir">
-              {t('Confidentialité', 'Privacy')}
+              {t('confidentialite')}
             </Link>
           </span>
         </label>
         <button type="submit" className="bouton">
           <Send size={17} />
-          {attente
-            ? t('Envoi…', 'Sending…')
-            : demonstration
-              ? t('Tester le formulaire', 'Test form')
-              : libelle}
+          {attente ? t('envoi') : demonstration ? t('tester') : libelle}
         </button>
       </fieldset>
       <div role="status" aria-live="polite">
         {etat === 'succes' && succes}
-        {etat === 'simulation' &&
-          t(
-            'Formulaire valide. Aucune donnée envoyée. Pour joindre SOS SMB, appelez ou écrivez directement à l’association.',
-            'Form validated. Nothing was sent. Call or write to the association directly.',
-          )}
-        {etat === 'erreur' &&
-          t(
-            'Envoi non confirmé. Appelez l’association si vous avez besoin d’une réponse rapide.',
-            'Delivery could not be confirmed. Call the association for a quick response.',
-          )}
-        {etat === 'invalide' &&
-          t('Vérifiez les champs obligatoires.', 'Please check required fields.')}
+        {etat === 'simulation' && t('simulation')}
+        {etat === 'erreur' && t('erreurEnvoi')}
+        {etat === 'invalide' && t('champsObligatoires')}
       </div>
     </form>
   );

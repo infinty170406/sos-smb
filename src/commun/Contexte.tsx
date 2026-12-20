@@ -1,13 +1,14 @@
+import { traductions, type CleTraduction } from '../contenus/traductions';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import type { Langue, Contenus, Traduire } from '../services/modeles';
+import type { Langue, Contenus } from '../services/modeles';
 import { chargerContenus, demonstration } from '../services/api';
 import { exemples } from '../contenus/exemples';
 
 interface EtatSite {
   langue: Langue;
   changerLangue: (choix: Langue) => void;
-  t: Traduire;
+  t: (cle: CleTraduction) => string;
   contenus: Contenus;
   montrerAide: () => void;
   chargement: boolean;
@@ -45,11 +46,14 @@ export function Fournisseur({
   montrerAide: () => void;
 }) {
   const [langue, changerLangue] = useState(langueInitiale);
-  const t = useMemo<Traduire>(() => (fr, en) => (langue === 'fr' ? fr : en), [langue]);
+  const t = (cle: CleTraduction) => traductions[cle][langue];
   const [tentative, relancer] = useState(0);
   const [distants, recevoir] = useState<{ langue: Langue; donnees: Contenus } | null>(null);
   const [erreur, signalerErreur] = useState(false);
-  const locaux = useMemo(() => (demonstration ? exemples(t) : vide), [t]);
+  const locaux = useMemo(
+    () => (demonstration ? exemples((fr, en) => (langue === 'fr' ? fr : en)) : vide),
+    [langue],
+  );
   useEffect(() => {
     document.documentElement.lang = langue;
     try {

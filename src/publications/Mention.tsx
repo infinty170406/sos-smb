@@ -35,18 +35,10 @@ export function Mention({ article }: { article: Article }) {
         disabled={attente}
       >
         <Heart size={18} fill={actif ? 'currentColor' : 'none'} />
-        {t('J’aime', 'Like')} · {(article.mentions ?? 0) + Number(actif)}
+        {t('mention')} · {(article.mentions ?? 0) + Number(actif)}
       </button>
-      {erreur && (
-        <p role="alert">
-          {t('Modification impossible. Réessayez.', 'Unable to update. Please retry.')}
-        </p>
-      )}
-      {demonstration && actif && (
-        <span className="text-sm">
-          {t('Visible dans cet onglet uniquement.', 'Visible only in this tab.')}
-        </span>
-      )}
+      {erreur && <p role="alert">{t('erreurMention')}</p>}
+      {demonstration && actif && <span className="text-sm">{t('mentionLocale')}</span>}
     </div>
   );
 }

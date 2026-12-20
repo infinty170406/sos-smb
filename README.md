@@ -1,6 +1,6 @@
-# Migration de la capture StrongMinds
+# SOS SMB — site public
 
-Le projet utilise React 18, Vite et Tailwind CSS 4. La référence reste conservée dans `reference/StrongMinds_Accueil.html`.
+Le site utilise React 18, TypeScript, Vite et Tailwind CSS 4. La composition de l’accueil et les structures des pages intérieures proviennent des références StrongMinds conservées dans `reference/`.
 
 ## Démarrage
 
@@ -16,38 +16,28 @@ npm run verifier
 npm run preview
 ```
 
-## Organisation
+La commande de vérification compile TypeScript, construit le site et exécute les tests.
 
-- `src/entree.jsx` initialise React et charge la capture.
-- `src/migration/Capture.jsx` rend les conteneurs et les sections avec React. Le contenu interne des sections conserve provisoirement son HTML de référence.
-- `src/styles/tailwind-migration.css` fournit les utilités Tailwind préfixées `tw:`. Preflight est désactivé pour préserver les styles existants.
-- `vite.config.mjs` charge les styles de l’en-tête et fournit la capture aux composants.
-- `reference/StrongMinds_Accueil.html` conserve le fichier fourni sans modification.
+## Pages intérieures
 
-Les scripts de la capture sont initialisés après le rendu React. Le script du carrousel est adapté au chargement asynchrone. La conversion des interactions jQuery et des styles internes vers des composants React et des utilités Tailwind peut se faire section par section.
+Les routes disponibles sont `/association`, `/programmes`, `/actualites`, `/ressources`, `/don`, `/contact`, `/mentions-legales` et `/confidentialite`. Les articles disposent de routes individuelles.
 
-Les textes français de l’accueil SOS SMB se trouvent dans `src/contenus/textes-fr.json`. Ils sont appliqués à la capture au chargement par `src/contenus/appliquerTextes.js`. Le titre et la description sont définis dans `src/contenus/metadonnees.js`.
+- `src/pages/InterfacesPubliques.tsx` organise les pages et leurs sections.
+- `src/pages/ComposantsInterfaces.tsx` contient les formulaires et les interactions.
+- `src/contenus/textesInterfaces.ts` associe les textes SOS SMB aux sections de référence.
+- `src/migration/ModeleReference.tsx` rend les structures HTML de référence avec React.
+- `src/contenus/modelesReference.json` contient les structures et les styles intégrés extraits des références locales.
 
-Les anciennes sources SOS SMB restent présentes dans `src` et `tests`. Elles ne sont pas chargées par cette page.
+Les structures sont régénérables avec Python 3 et lxml en exécutant `python scripts/preparer-modeles-reference.py`. Les fichiers générés sont inclus dans le dépôt et Python n’est pas nécessaire pour compiler le site.
 
-## Limites
+## Présentation et médias
 
-Le fichier contient encore des styles et scripts historiques ainsi que des liens externes. Cette étape conserve les liens et les médias de la référence, qui peuvent encore afficher ou ouvrir du contenu StrongMinds. Les remplacer demandera une étape dédiée. Certaines photos du carrousel et les vidéos peuvent dépendre de services externes. Le paramètre `?offline=1` limite les chargements externes du carrousel.
+Les styles d’origine des sections sont conservés pour préserver leurs dispositions et points de rupture. Les bleus sont adaptés à la palette verte SOS SMB par `src/contenus/couleursInterface.js`. Les utilités Tailwind utilisent le préfixe `tw:` et Preflight est désactivé afin de préserver les styles existants.
 
-Les tests vérifient la conservation de la capture et la compilation. Une comparaison visuelle dans un navigateur reste nécessaire pour valider chaque interaction après migration. Vérifier les droits de réutilisation avant publication publique.
+Les illustrations SOS SMB existantes sont stockées dans `public/images/sos`. Elles sont illustratives et ne représentent pas des bénéficiaires ou des activités réelles. Les photographies peuvent être remplacées par des médias autorisés.
 
-## Logo SOS SMB
+## Interactions
 
-La composition visuelle de référence est rétablie. Le logo SOS SMB actuel reste affiché dans les menus, le pied de page et l’icône du navigateur. Les textes français sont conservés.
+En mode démonstration, le formulaire de contact prépare un brouillon dans la messagerie de l’utilisateur. Pour activer les envois au serveur, renseigner la configuration décrite dans `.env.exemple`. Le don par Mobile Money demande de vérifier les coordonnées auprès de l’association avant tout transfert.
 
-Les médias de référence peuvent encore représenter StrongMinds. Ils sont à remplacer par des médias autorisés de SOS SMB avant publication.
-
-## Couleurs de l’interface
-
-Les bleus de la référence sont adaptés en vert par `src/contenus/couleursInterface.js`. Les sections principales utilisent `#287544`, les fonds foncés `#174B35` et les fonds clairs `#DCEBDC`. Les ornements SVG sont également adaptés. Le logo et les photographies restent inchangés.
-
-## Illustrations SOS SMB
-
-Les photos illustratives originales sont générées pour les thèmes de SOS SMB et stockées dans `public/images/sos`. Elles ne représentent pas des bénéficiaires ni des activités réelles de l’association. Elles pourront être remplacées par des photos autorisées.
-
-Les bannières, cadres, proportions et emplacements de la référence sont conservés. Les images et logos ne redirigent plus vers une autre page. Les anciens liens vidéo associés aux miniatures ont été retirés. Les liens textuels indépendants restent disponibles.
+Une comparaison visuelle sur ordinateur, tablette et téléphone reste nécessaire pour valider la fidélité à chaque référence et les interactions. Vérifier les droits de réutilisation des éléments de référence avant publication publique.

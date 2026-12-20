@@ -1,5 +1,6 @@
 /* Sans Preflight, les styles de la capture restent inchangés. */
 @import 'tailwindcss/theme.css' layer(theme) prefix(tw);
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(tw) source(none);
-@source "../entree.jsx";
+@source "../entree.tsx";
 @source "../migration";
+@source "../pages";

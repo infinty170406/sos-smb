@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
-import { Component, useEffect, useState } from 'react';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, useLocation, useNavigate } from 'react-router-dom';
 import { InterfacesPubliques } from './pages/InterfacesPubliques';
 import { appliquerNavigationLocale } from './contenus/navigationLocale';
@@ -13,14 +13,14 @@ import './styles/tailwind-migration.css';
 import './styles/logo-sos.css';
 import './styles/cadrage-hero.css';
 
-class GardeErreur extends Component {
+class GardeErreur extends Component<{ children: ReactNode }, { erreur: boolean }> {
   state = { erreur: false };
 
   static getDerivedStateFromError() {
     return { erreur: true };
   }
 
-  componentDidCatch(cause) {
+  componentDidCatch(cause: Error) {
     console.error('Erreur de rendu de la capture', cause);
   }
 
@@ -43,9 +43,9 @@ function NavigationSite() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    function intercepter(event) {
+    function intercepter(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const lien = event.target.closest?.('a[href]');
+      const lien = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
       if (!lien || lien.target || lien.hasAttribute('download')) return;
       const adresse = lien.getAttribute('href');
       if (!adresse || adresse.startsWith('#')) return;
@@ -61,9 +61,7 @@ function NavigationSite() {
   useEffect(() => {
     const accueil = pathname === '/';
     document.body.classList.toggle('sos-page-interieure', !accueil);
-    const lienContenu = document.querySelector('header a[href="#main"], header a[href="#contenu-page"]');
-    lienContenu?.setAttribute('href', accueil ? '#main' : '#contenu-page');
-    const titres = {
+    const titres: Record<string, string> = {
       '/association': 'Qui sommes-nous', '/programmes': 'Nos programmes',
       '/actualites': 'Actualités', '/ressources': 'S’informer', '/don': 'Faire un don',
       '/contact': 'Contact', '/mentions-legales': 'Mentions légales',
@@ -86,7 +84,7 @@ function NavigationSite() {
 
 function Application() {
   const { pathname } = useLocation();
-  const [documentCapture, definirDocument] = useState(null);
+  const [documentCapture, definirDocument] = useState<Document | null>(null);
   const [erreur, definirErreur] = useState(false);
 
   useEffect(() => {
@@ -106,7 +104,7 @@ function Application() {
         appliquerNavigationLocale(document);
         definirDocument(document);
       })
-      .catch((cause) => {
+      .catch((cause: Error) => {
         if (cause.name !== 'AbortError') definirErreur(true);
       });
     return () => controleur.abort();

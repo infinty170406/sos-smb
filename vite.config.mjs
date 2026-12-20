@@ -3,10 +3,19 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { metadonnees } from './src/contenus/metadonnees.js';
 
 function referenceHtml() {
   const source = readFileSync(resolve('reference/StrongMinds_Accueil.html'), 'utf8');
-  const entete = source.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+  let entete = source.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+  if (entete) {
+    entete = entete
+      .replace(/<title>[^<]*<\/title>/i, '<title>' + metadonnees.titre + '</title>')
+      .replace(
+        /(<meta name="description" content=")[^"]*(">)/i,
+        (_, debut, fin) => debut + metadonnees.description + fin,
+      );
+  }
   if (!entete) throw new Error('La capture ne contient pas d’en-tête HTML.');
 
   return {

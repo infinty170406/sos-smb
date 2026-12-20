@@ -15,7 +15,7 @@ test('la compilation conserve la capture nécessaire à React', async () => {
   const source = await readFile('reference/StrongMinds_Accueil.html');
   assert.deepEqual(await readFile('dist/capture-originale.html'), source);
   const html = await readFile('dist/index.html', 'utf8');
-  assert.match(html, /<title>StrongMinds<\/title>/);
+  assert.match(html, /<title>SOS SMB — Santé mentale et bien-être pour tous<\/title>/);
   assert.match(html, /type="module"/);
   assert.doesNotMatch(html, /CAPTURE_HEAD/);
 });

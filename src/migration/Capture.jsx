@@ -39,6 +39,10 @@ function initialiserInteractions(documentCapture) {
     if (code.trimStart().startsWith(debut)) {
       code = code.replace(debut, '(function() {').replace(/\}\);\s*$/, '})();');
     }
+    // Adapter les libellés créés par le lecteur vidéo historique.
+    code = code
+      .replace("'Play video — '", "'Lire la vidéo — '")
+      .replace("'Open on YouTube'", "'Ouvrir sur YouTube'");
     script.textContent = code;
     document.body.appendChild(script);
     scripts.push(script);

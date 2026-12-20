@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
 import { Component, useEffect, useState } from 'react';
 import { Capture } from './migration/Capture';
+import { appliquerTextes } from './contenus/appliquerTextes';
 import './styles/tailwind-migration.css';
 
 class GardeErreur extends Component {
@@ -43,6 +44,7 @@ function Application() {
       .then((html) => {
         const document = new DOMParser().parseFromString(html, 'text/html');
         if (!document.querySelector('main .entry-content')) throw new Error('Capture invalide');
+        appliquerTextes(document);
         definirDocument(document);
       })
       .catch((cause) => {

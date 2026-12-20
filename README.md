@@ -1,6 +1,6 @@
 # Migration de la capture StrongMinds
 
-Cette première étape utilise React 18, Vite et Tailwind CSS 4. La référence reste conservée dans `reference/StrongMinds_Accueil.html`.
+Le projet utilise React 18, Vite et Tailwind CSS 4. La référence reste conservée dans `reference/StrongMinds_Accueil.html`.
 
 ## Démarrage
 
@@ -26,10 +26,12 @@ npm run preview
 
 Les scripts de la capture sont initialisés après le rendu React. Le script du carrousel est adapté au chargement asynchrone. La conversion des interactions jQuery et des styles internes vers des composants React et des utilités Tailwind peut se faire section par section.
 
+Les textes français de l’accueil SOS SMB se trouvent dans `src/contenus/textes-fr.json`. Ils sont appliqués à la capture au chargement par `src/contenus/appliquerTextes.js`. Le titre et la description sont définis dans `src/contenus/metadonnees.js`.
+
 Les anciennes sources SOS SMB restent présentes dans `src` et `tests`. Elles ne sont pas chargées par cette page.
 
 ## Limites
 
-Le fichier contient encore des styles et scripts historiques ainsi que des liens externes. Certaines photos du carrousel et les vidéos peuvent dépendre de services externes. Le paramètre `?offline=1` limite les chargements externes du carrousel.
+Le fichier contient encore des styles et scripts historiques ainsi que des liens externes. Cette étape conserve les liens et les médias de la référence, qui peuvent encore afficher ou ouvrir du contenu StrongMinds. Les remplacer demandera une étape dédiée. Certaines photos du carrousel et les vidéos peuvent dépendre de services externes. Le paramètre `?offline=1` limite les chargements externes du carrousel.
 
 Les tests vérifient la conservation de la capture et la compilation. Une comparaison visuelle dans un navigateur reste nécessaire pour valider chaque interaction après migration. Vérifier les droits de réutilisation avant publication publique.

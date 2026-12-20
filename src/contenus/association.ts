@@ -1,6 +1,9 @@
+import type { CoordonneesPubliques } from '../services/modeles';
 export const telephones = ['670 069 084', '691 301 464'];
 export const appel = (numero: string) => 'tel:+237' + numero.replaceAll(' ', '');
-export const whatsapp = 'https://wa.me/237670069084';
+export const whatsapp = /^https:\/\/wa\.me\/2376\d{8}$/.test(import.meta.env.VITE_WHATSAPP)
+  ? import.meta.env.VITE_WHATSAPP
+  : 'https://wa.me/237670069084';
 export const courriels = (
   import.meta.env.VITE_COURRIELS || 'sos.smb5@gmail.com,sos.smb.officiel@gmail.com'
 )
@@ -31,3 +34,10 @@ export const operateurs = [
   ...verifierOperateur('MTN Mobile Money', env.VITE_DON_MTN, env.VITE_BENEFICIAIRE_MTN),
   ...verifierOperateur('Orange Money', env.VITE_DON_ORANGE, env.VITE_BENEFICIAIRE_ORANGE),
 ];
+
+export const coordonneesLocales: CoordonneesPubliques = {
+  telephones,
+  courriels,
+  whatsapp,
+  adresse: 'Tam-Tam, Biyem-Assi, Yaoundé, Cameroun',
+};

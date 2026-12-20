@@ -1,6 +1,6 @@
 import { utiliserSite } from '../commun/Contexte';
 import { LienFleche, Page } from '../commun/Elements';
-import { courriels, contactTechnique } from '../contenus/association';
+import { contactTechnique } from '../contenus/association';
 import { demonstration } from '../services/api';
 
 export function Mentions() {
@@ -27,7 +27,10 @@ export function Mentions() {
   );
 }
 export function Confidentialite() {
-  const { t } = utiliserSite();
+  const {
+    t,
+    coordonnees: { courriels },
+  } = utiliserSite();
   return (
     <Page titre={t('politique')} intro={t('introductionPolitique')}>
       <div className="espace max-w-3xl">

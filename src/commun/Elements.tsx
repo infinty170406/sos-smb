@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Headphones, Mail, Phone, X } from 'lucide-react';
-import { appel, courriels, telephones, whatsapp } from '../contenus/association';
+import { appel } from '../contenus/association';
 import { utiliserSite, utiliserTitre } from './Contexte';
 
 export function SymboleWhatsapp({ taille = 22 }: { taille?: number }) {
@@ -106,7 +106,10 @@ export function Fenetre({
   );
 }
 export function Coordonnees() {
-  const { t } = utiliserSite();
+  const {
+    t,
+    coordonnees: { telephones, courriels, whatsapp },
+  } = utiliserSite();
   return (
     <div className="coordonnees">
       <h3>{t('ligneEcoute')}</h3>
@@ -133,7 +136,7 @@ export function Coordonnees() {
 export function BoutonAide() {
   const { montrerAide, t } = utiliserSite();
   return (
-    <button className="bouton" onClick={montrerAide}>
+    <button type="button" className="bouton" onClick={montrerAide}>
       <Headphones size={21} />
       {t('besoinAide')}
     </button>

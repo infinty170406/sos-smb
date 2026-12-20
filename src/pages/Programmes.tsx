@@ -24,7 +24,6 @@ export function Programmes() {
       <div className="grid sm:grid-cols-2 gap-12">
         {axes.map(([titre, texte, motif], i) => (
           <section className="espace border-t border-emerald-900/25 pt-6" key={motif + i}>
-            <span className="text-espoir font-extrabold">0{i + 1}</span>
             <h2 className="text-3xl">{titre}</h2>
             <p>{texte}</p>
             <LienFleche vers={'/contact?motif=' + motif}>{t('contacter')}</LienFleche>

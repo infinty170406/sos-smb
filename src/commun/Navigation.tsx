@@ -2,7 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Globe2, Heart, Menu, PhoneCall, X } from 'lucide-react';
 import { Logo, SymboleWhatsapp } from './Elements';
-import { appel, telephones, whatsapp, reseaux } from '../contenus/association';
+import { appel, reseaux } from '../contenus/association';
 import { utiliserSite } from './Contexte';
 
 function utiliserLiens() {
@@ -17,7 +17,13 @@ function utiliserLiens() {
   ];
 }
 export function Navigation() {
-  const { t, langue, changerLangue, montrerAide } = utiliserSite();
+  const {
+    t,
+    langue,
+    changerLangue,
+    montrerAide,
+    coordonnees: { telephones, whatsapp },
+  } = utiliserSite();
   const liens = utiliserLiens();
   const [ouvert, ouvrir] = useState(false);
   const boutonMenu = useRef<HTMLButtonElement>(null);
@@ -125,7 +131,10 @@ export function Navigation() {
   );
 }
 export function PiedPage() {
-  const { t } = utiliserSite();
+  const {
+    t,
+    coordonnees: { telephones },
+  } = utiliserSite();
   const liens = utiliserLiens();
   return (
     <footer>

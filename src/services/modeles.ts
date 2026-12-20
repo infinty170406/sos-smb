@@ -31,6 +31,7 @@ export interface Contenus {
   equipe: Membre[];
   temoignages: Temoignage[];
   textes: Record<string, string>;
+  coordonnees?: CoordonneesPubliques;
 }
 export interface Message {
   nom: string;
@@ -40,4 +41,11 @@ export interface Message {
   message: string;
   urgent: boolean;
   consentement: boolean;
+}
+
+export interface CoordonneesPubliques {
+  telephones: string[];
+  courriels: string[];
+  whatsapp: string;
+  adresse: string;
 }

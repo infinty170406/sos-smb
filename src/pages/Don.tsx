@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Copy, Check, MessageCircle } from 'lucide-react';
 import { utiliserSite } from '../commun/Contexte';
 import { Page, LienFleche } from '../commun/Elements';
-import { operateurs, whatsapp, courriels, type Operateur } from '../contenus/association';
+import { operateurs, type Operateur } from '../contenus/association';
 
 function MoyenDon({ operateur }: { operateur: Operateur }) {
   const { t } = utiliserSite();
@@ -28,7 +28,11 @@ function MoyenDon({ operateur }: { operateur: Operateur }) {
   );
 }
 export function Don() {
-  const { t, contenus } = utiliserSite();
+  const {
+    t,
+    contenus,
+    coordonnees: { whatsapp, courriels },
+  } = utiliserSite();
   const [montant, choisir] = useState(5000);
   const message = t('messageDon').replace('{montant}', String(montant));
   return (

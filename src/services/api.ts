@@ -43,6 +43,23 @@ function article(v: unknown): v is Article {
     (v.date === undefined || (texte(v.date) && Number.isFinite(Date.parse(v.date))))
   );
 }
+function coordonnees(v: unknown) {
+  if (v === undefined) return true;
+  return (
+    objet(v) &&
+    Array.isArray(v.telephones) &&
+    v.telephones.length > 0 &&
+    v.telephones.every(
+      (n) => texte(n) && /^6[0-9 ]+$/.test(n) && /^6[0-9]{8}$/.test(n.replaceAll(' ', '')),
+    ) &&
+    Array.isArray(v.courriels) &&
+    v.courriels.length > 0 &&
+    v.courriels.every((c) => texte(c) && /^[^\s@<>?&]+@[^\s@<>?&]+\.[a-z]{2,}$/i.test(c)) &&
+    texte(v.whatsapp) &&
+    /^https:\/\/wa\.me\/2376\d{8}$/.test(v.whatsapp) &&
+    texte(v.adresse)
+  );
+}
 export function validerContenus(v: unknown): v is Contenus {
   return (
     objet(v) &&
@@ -56,6 +73,7 @@ export function validerContenus(v: unknown): v is Contenus {
     v.equipe.every((x) => objet(x) && texte(x.nom) && texte(x.fonction) && photo(x.image)) &&
     Array.isArray(v.galerie) &&
     v.galerie.every((x) => objet(x) && texte(x.image) && photo(x.image) && texte(x.legende)) &&
+    coordonnees(v.coordonnees) &&
     objet(v.textes) &&
     Object.values(v.textes).every(texte)
   );

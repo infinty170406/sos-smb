@@ -1,15 +1,17 @@
 import { traductions, type CleTraduction } from '../contenus/traductions';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import type { Langue, Contenus } from '../services/modeles';
+import type { Langue, Contenus, CoordonneesPubliques } from '../services/modeles';
 import { chargerContenus, demonstration } from '../services/api';
 import { exemples } from '../contenus/exemples';
+import { coordonneesLocales } from '../contenus/association';
 
 interface EtatSite {
   langue: Langue;
   changerLangue: (choix: Langue) => void;
   t: (cle: CleTraduction) => string;
   contenus: Contenus;
+  coordonnees: CoordonneesPubliques;
   montrerAide: () => void;
   chargement: boolean;
   erreur: boolean;
@@ -82,6 +84,7 @@ export function Fournisseur({
         changerLangue,
         t,
         contenus,
+        coordonnees: contenus.coordonnees ?? coordonneesLocales,
         montrerAide,
         erreur,
         chargement,

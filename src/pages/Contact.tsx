@@ -7,7 +7,7 @@ import { contactTechnique, reseaux } from '../contenus/association';
 import { envoyerMessage } from '../services/api';
 
 export function Contact() {
-  const { t, contenus } = utiliserSite();
+  const { t, contenus, coordonnees } = utiliserSite();
   const [parametres] = useSearchParams();
   const [urgent, signaler] = useState(false);
   const motifs = [
@@ -27,7 +27,11 @@ export function Contact() {
           <Coordonnees />
           <div>
             <h3>{t('siege')}</h3>
-            <p>{t('adresse')}</p>
+            <p>
+              {coordonnees.adresse === 'Tam-Tam, Biyem-Assi, Yaoundé, Cameroun'
+                ? t('adresse')
+                : coordonnees.adresse}
+            </p>
           </div>
           {reseaux.length > 0 && (
             <div>

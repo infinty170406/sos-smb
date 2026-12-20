@@ -4,6 +4,7 @@ import { Component, useEffect, useState } from 'react';
 import { Capture } from './migration/Capture';
 import { appliquerTextes } from './contenus/appliquerTextes';
 import { appliquerLogo } from './contenus/appliquerLogo';
+import { appliquerCouleurs } from './contenus/couleursInterface';
 import './styles/tailwind-migration.css';
 import './styles/logo-sos.css';
 
@@ -48,6 +49,7 @@ function Application() {
         if (!document.querySelector('main .entry-content')) throw new Error('Capture invalide');
         appliquerTextes(document);
         appliquerLogo(document);
+        appliquerCouleurs(document);
         definirDocument(document);
       })
       .catch((cause) => {

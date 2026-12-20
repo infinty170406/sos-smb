@@ -4,11 +4,13 @@ import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { metadonnees } from './src/contenus/metadonnees.js';
+import { recolorerCss } from './src/contenus/couleursInterface.js';
 
 function referenceHtml() {
   const source = readFileSync(resolve('reference/StrongMinds_Accueil.html'), 'utf8');
   let entete = source.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
   if (entete) {
+    entete = entete.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_, debut, css, fin) => debut + recolorerCss(css) + fin);
     entete = entete
       .replace(/<title>[^<]*<\/title>/i, '<title>' + metadonnees.titre + '</title>')
       .replace(/<link\b[^>]*\brel=["']icon["'][^>]*>/i, '<link rel="icon" type="image/jpeg" href="/images/logo.jpeg">')

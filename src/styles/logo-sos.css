@@ -20,3 +20,7 @@
     height: 55px !important;
   }
 }
+
+/* Couleur des contrôles natifs et du focus clavier. */
+:root { accent-color: #287544; }
+:focus-visible { outline-color: #287544; }

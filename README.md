@@ -41,3 +41,7 @@ Les tests vérifient la conservation de la capture et la compilation. Une compar
 La composition visuelle de référence est rétablie. Le logo SOS SMB actuel reste affiché dans les menus, le pied de page et l’icône du navigateur. Les textes français sont conservés.
 
 Les médias de référence peuvent encore représenter StrongMinds. Ils sont à remplacer par des médias autorisés de SOS SMB avant publication.
+
+## Couleurs de l’interface
+
+Les bleus de la référence sont adaptés en vert par `src/contenus/couleursInterface.js`. Les sections principales utilisent `#287544`, les fonds foncés `#174B35` et les fonds clairs `#DCEBDC`. Les ornements SVG sont également adaptés. Le logo et les photographies restent inchangés.

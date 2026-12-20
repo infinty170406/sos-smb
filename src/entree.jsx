@@ -1,8 +1,33 @@
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
-import { useEffect, useState } from 'react';
+import { Component, useEffect, useState } from 'react';
 import { Capture } from './migration/Capture';
 import './styles/tailwind-migration.css';
+
+class GardeErreur extends Component {
+  state = { erreur: false };
+
+  static getDerivedStateFromError() {
+    return { erreur: true };
+  }
+
+  componentDidCatch(cause) {
+    console.error('Erreur de rendu de la capture', cause);
+  }
+
+  render() {
+    if (!this.state.erreur) return this.props.children;
+    return createPortal(
+      <div
+        className="tw:min-h-screen tw:flex tw:items-center tw:justify-center tw:p-6"
+        role="alert"
+      >
+        Affichage impossible. Consulte la console du navigateur pour le détail de l’erreur.
+      </div>,
+      document.body,
+    );
+  }
+}
 
 function Application() {
   const [documentCapture, definirDocument] = useState(null);
@@ -41,4 +66,8 @@ function Application() {
 }
 
 // Le portail conserve les enfants directs de body attendus par les styles de référence.
-createRoot(document.createElement('div')).render(<Application />);
+createRoot(document.createElement('div')).render(
+  <GardeErreur>
+    <Application />
+  </GardeErreur>,
+);

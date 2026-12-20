@@ -1,14 +1,10 @@
 import { createElement, useLayoutEffect } from 'react';
+import { convertirAttributs } from './attributs';
 
 // Les conteneurs et les sections appartiennent à React. Le contenu interne des
 // sections reste issu de la capture pendant cette première étape de migration.
 function Bloc({ element }) {
-  const attributs = Object.fromEntries(
-    Array.from(element.attributes, ({ name, value }) => [
-      name === 'class' ? 'className' : name,
-      value,
-    ]),
-  );
+  const attributs = convertirAttributs(element);
   // Les blocs HTML concernés sont affichés en bloc par défaut. Les règles
   // spécifiques de la capture restent prioritaires sur cette utilité Tailwind.
   if (element.matches('main, .entry-content, .layout-section')) {

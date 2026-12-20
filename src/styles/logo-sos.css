@@ -22,11 +22,15 @@
 }
 
 /* Couleur des contrôles natifs et du focus clavier. */
-:root { accent-color: #287544; }
-:focus-visible { outline-color: #287544; }
+:root {
+  accent-color: var(--tw-color-sos-vert);
+}
+:focus-visible {
+  outline-color: var(--tw-color-sos-vert);
+}
 
 /* Les illustrations restent dans leurs cadres sans navigation au clic. */
-a.sos-image-sans-lien,
-a.sos-image-sans-lien img,
 .video-left-link,
-.video-left-link img { cursor: default !important; }
+.video-left-link img {
+  cursor: default !important;
+}

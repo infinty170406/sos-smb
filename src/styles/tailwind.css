@@ -5,9 +5,11 @@
 @source "../site";
 @source "../pages";
 
-@theme {
+@theme static {
   --color-sos-vert: #287544;
   --color-sos-fonce: #174b35;
   --color-sos-clair: #dcebdc;
   --color-sos-or: #f4b438;
 }
+@source "../fonctionnalites";
+@source "../composants";

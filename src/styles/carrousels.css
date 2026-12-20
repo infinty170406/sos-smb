@@ -1,0 +1,90 @@
+.section-sos-carousel {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+@media (max-width: 767px) {
+  .section-sos-carousel {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+.section-sos-carousel .carousel-container {
+  position: relative;
+}
+.section-sos-carousel .carrousel-precedent,
+.section-sos-carousel .carrousel-suivant {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.section-sos-carousel .sos-carousel {
+  width: calc(100% - 200px);
+  margin-left: 100px;
+}
+@media (max-width: 1350px) {
+  .section-sos-carousel .sos-carousel {
+    margin-left: 80px;
+    width: calc(100% - 160px);
+  }
+}
+@media (max-width: 767px) {
+  .section-sos-carousel .sos-carousel {
+    width: calc(100% - 160px);
+  }
+}
+.section-sos-carousel .sos-carousel .single-slide {
+  text-align: center;
+  font-size: 22px;
+}
+.section-sos-carousel .sos-carousel .single-slide a {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tw-color-sos-vert);
+  text-decoration: none;
+}
+.section-sos-carousel .sos-carousel .single-slide img {
+  margin-bottom: 45px;
+  height: 340px;
+  object-fit: contain;
+  object-position: center center;
+}
+@media (max-width: 1350px) {
+  .section-sos-carousel .sos-carousel .single-slide img {
+    height: auto;
+    object-position: bottom center;
+  }
+}
+.section-sos-carousel .thumbnail-circular .single-slide img {
+  object-fit: cover;
+}
+.section-sos-carousel .thumbnail-circular .single-slide .thumbnail-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  margin-bottom: 45px;
+}
+.section-sos-carousel .thumbnail-circular .single-slide .thumbnail-under {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.section-sos-carousel .thumbnail-circular .single-slide:nth-of-type(3n + 1) .thumbnail-under {
+  background-image: url('/media/6c3a4b6b802bdb0ca146.webp');
+}
+.section-sos-carousel .thumbnail-circular .single-slide:nth-of-type(3n + 2) .thumbnail-under {
+  background-image: url('/media/0364eeb519e4bf09b607.webp');
+}
+.section-sos-carousel .thumbnail-circular .single-slide:nth-of-type(3n + 3) .thumbnail-under {
+  background-image: url('/media/0beb9e91d4c8d8b673a0.webp');
+}
+.sos-piste .single-slide {
+  scroll-margin-inline-start: 40px;
+}
+@media (max-width: 1023px) {
+  .sos-piste .single-slide {
+    scroll-margin-inline-start: 20px;
+  }
+}

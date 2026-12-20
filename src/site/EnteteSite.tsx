@@ -1,274 +1,221 @@
-import type { MouseEvent, KeyboardEvent } from 'react';
-export function EnteteSite({
-  ouvert,
-  basculer,
-  sousMenu,
-  definirSousMenu,
-}: {
-  ouvert: boolean;
-  basculer: (ouvert: boolean) => void;
-  sousMenu: string | null;
-  definirSousMenu: (id: string | null) => void;
-}) {
-  function clic(e: MouseEvent<HTMLElement>) {
-    const cible = e.target instanceof Element ? e.target.closest('a') : null;
-    if (!cible) return;
-    if (cible.id === 'slideout-trigger' || cible.id === 'nav-close') {
-      e.preventDefault();
-      basculer(cible.id === 'slideout-trigger' ? !ouvert : false);
-      definirSousMenu(null);
-      return;
-    }
-    const id = cible.getAttribute('aria-controls');
-    if (id?.startsWith('sos-menu-')) {
-      e.preventDefault();
-      definirSousMenu(sousMenu === id ? null : id);
-      return;
-    }
-    basculer(false);
-    definirSousMenu(null);
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+
+const groupes = [
+  {
+    id: 'association',
+    nom: 'Qui sommes-nous',
+    liens: [
+      ['Notre histoire', '#histoire'],
+      ['Mission, vision et valeurs', '#mission'],
+      ['Notre équipe', '#equipe'],
+    ],
+  },
+  {
+    id: 'programmes',
+    nom: 'Programmes',
+    liens: [
+      ['Nos interventions', '#soutien'],
+      ['Publics concernés', '#publics'],
+      ['Partenariats', '#partenariats'],
+      ['Questions fréquentes', '#faq'],
+    ],
+  },
+  {
+    id: 'actualites',
+    nom: 'Actualités',
+    liens: [
+      ['Articles et événements', ''],
+      ['Galerie', '#galerie'],
+    ],
+  },
+];
+
+function Menu({ mobile = false, fermer }: { mobile?: boolean; fermer: () => void }) {
+  const [selection, choisir] = useState('');
+  const [survol, survoler] = useState('');
+  const active = selection || survol;
+  const { pathname } = useLocation();
+  function suivre() {
+    choisir('');
+    survoler('');
+    fermer();
   }
-  function clavier(e: KeyboardEvent<HTMLElement>) {
-    if (e.key === 'Escape') {
+  return (
+    <ul
+      className={mobile ? 'menu' : 'nav-list'}
+      id={mobile ? 'menu-primary-1' : undefined}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) choisir('');
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && active) {
+          e.stopPropagation();
+          e.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+          choisir('');
+          survoler('');
+        }
+      }}
+    >
+      <li className="menu-item">
+        <Link to="/" onClick={suivre}>
+          Accueil
+        </Link>
+      </li>
+      {groupes.map(({ id, nom, liens }) => {
+        const cible = 'sos-menu-' + (mobile ? 'mobile' : 'bureau') + '-' + id;
+        const ouvert = active === id;
+        return (
+          <li
+            key={id}
+            className="menu-item menu-item-has-children parent-menu-item-has-children"
+            onMouseEnter={() => {
+              if (!mobile) survoler(id);
+            }}
+            onMouseLeave={() => survoler('')}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) choisir('');
+            }}
+          >
+            <button
+              type="button"
+              aria-controls={cible}
+              aria-expanded={ouvert}
+              onClick={() => {
+                choisir(selection === id ? '' : id);
+                survoler('');
+              }}
+            >
+              {nom}
+            </button>
+            <ul id={cible} hidden={!ouvert} className={'sub-menu' + (ouvert ? ' active' : '')}>
+              {liens.map(([libelle, ancre]) => (
+                <li key={libelle} className="menu-item">
+                  <Link to={'/' + id + ancre} onClick={suivre}>
+                    {libelle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+      {['/ressources', '/contact', '/don'].map((url, i) => (
+        <li key={url} className={url === '/don' ? 'menu-item highlight' : 'menu-item'}>
+          <Link to={url} aria-current={url === pathname ? 'page' : undefined} onClick={suivre}>
+            {['S’informer', 'Contact', 'Faire un don'][i]}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function EnteteSite() {
+  const [ouvert, basculer] = useState(false);
+  const commande = useRef<HTMLButtonElement>(null);
+  const quitter = useRef<HTMLButtonElement>(null);
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    basculer(false);
+  }, [pathname, hash]);
+  useEffect(() => {
+    if (!ouvert) return;
+    quitter.current?.focus();
+    const format = window.matchMedia('(min-width:1250px)');
+    function fermer() {
       basculer(false);
-      definirSousMenu(null);
     }
-    if (
-      e.key === ' ' &&
-      e.target instanceof HTMLAnchorElement &&
-      e.target.getAttribute('role') === 'button'
-    ) {
-      e.preventDefault();
-      e.target.click();
+    format.addEventListener('change', fermer);
+    const avant = document.body.style.overflowY;
+    document.body.style.overflowY = 'hidden';
+    return () => {
+      format.removeEventListener('change', fermer);
+      document.body.style.overflowY = avant;
+    };
+  }, [ouvert]);
+  function fermer() {
+    basculer(false);
+    commande.current?.focus();
+  }
+  function clavier(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === 'Escape') fermer();
+    if (event.key !== 'Tab') return;
+    const elements = [...event.currentTarget.querySelectorAll<HTMLElement>('a,button')].filter(
+      (el) => el.getClientRects().length,
+    );
+    const premier = elements[0],
+      dernier = elements[elements.length - 1];
+    if (event.shiftKey && event.target === premier) {
+      event.preventDefault();
+      dernier.focus();
+    }
+    if (!event.shiftKey && event.target === dernier) {
+      event.preventDefault();
+      premier.focus();
     }
   }
   return (
-    <header
-      onClick={clic}
-      onKeyDown={clavier}
-      data-ouvert={ouvert ? 'oui' : 'non'}
-      data-sous-menu={sousMenu || ''}
-      className={'site-header'}
-    >
-      <a href={'#main'} className={'button screen-reader-text button-primary'}>
-        {'Aller au contenu'}
+    <header className="site-header" data-ouvert={ouvert ? 'oui' : 'non'}>
+      <a href="#main" className="button screen-reader-text button-primary">
+        Aller au contenu
       </a>
-      <div id={'header-wrapper'}>
-        <div className={'header-inner container scroll'}>
-          <a href={'/'} aria-label={'SOS SMB — Accueil'}>
-            <img
-              className={'logo logo-sos'}
-              src={'/images/logo.jpeg'}
-              alt={'SOS Santé Mentale et Bien-Être pour Tous'}
-            />
-          </a>
-          <div id={'linkbar'} className={'nav-bar'}>
-            <nav id={'menu'} className={'nav-menu'} role={'navigation'}>
-              <ul className={'nav-list'}>
-                <li className={'menu-item'}>
-                  <a href={'/'}>{'Accueil'}</a>
-                </li>
-                <li className={'menu-item menu-item-has-children parent-menu-item-has-children'}>
-                  <a
-                    href={'#'}
-                    role={'button'}
-                    aria-controls={'sos-menu-bureau-association'}
-                    aria-expanded={sousMenu === 'sos-menu-bureau-association'}
-                  >
-                    {'Qui sommes-nous'}
-                  </a>
-                  <ul className={'sub-menu'} id={'sos-menu-bureau-association'}>
-                    <li className={'menu-item'}>
-                      <a href={'/association#histoire'}>{'Notre histoire'}</a>
-                    </li>
-                    <li className={'menu-item'}>
-                      <a href={'/association#mission'}>{'Mission, vision et valeurs'}</a>
-                    </li>
-                    <li className={'menu-item'}>
-                      <a href={'/association#equipe'}>{'Notre équipe'}</a>
-                    </li>
-                  </ul>
-                </li>
-                <li className={'menu-item menu-item-has-children parent-menu-item-has-children'}>
-                  <a
-                    href={'#'}
-                    role={'button'}
-                    aria-controls={'sos-menu-bureau-programmes'}
-                    aria-expanded={sousMenu === 'sos-menu-bureau-programmes'}
-                  >
-                    {'Programmes'}
-                  </a>
-                  <ul className={'sub-menu'} id={'sos-menu-bureau-programmes'}>
-                    <li className={'menu-item'}>
-                      <a href={'/programmes#soutien'}>{'Nos interventions'}</a>
-                    </li>
-                    <li className={'menu-item'}>
-                      <a href={'/programmes#publics'}>{'Publics concernés'}</a>
-                    </li>
-                    <li className={'menu-item'}>
-                      <a href={'/programmes#partenariats'}>{'Partenariats'}</a>
-                    </li>
-                    <li className={'menu-item'}>
-                      <a href={'/programmes#faq'}>{'Questions fréquentes'}</a>
-                    </li>
-                  </ul>
-                </li>
-                <li className={'menu-item menu-item-has-children parent-menu-item-has-children'}>
-                  <a
-                    href={'#'}
-                    role={'button'}
-                    aria-controls={'sos-menu-bureau-actualites'}
-                    aria-expanded={sousMenu === 'sos-menu-bureau-actualites'}
-                  >
-                    {'Actualités'}
-                  </a>
-                  <ul className={'sub-menu'} id={'sos-menu-bureau-actualites'}>
-                    <li className={'menu-item'}>
-                      <a href={'/actualites'}>{'Articles et événements'}</a>
-                    </li>
-                    <li className={'menu-item'}>
-                      <a href={'/actualites#galerie'}>{'Galerie'}</a>
-                    </li>
-                  </ul>
-                </li>
-                <li className={'menu-item'}>
-                  <a href={'/ressources'}>{'S’informer'}</a>
-                </li>
-                <li className={'menu-item'}>
-                  <a href={'/contact'}>{'Contact'}</a>
-                </li>
-                <li className={'menu-item highlight'}>
-                  <a href={'/don'}>{'Faire un don'}</a>
-                </li>
-              </ul>
+      <div id="header-wrapper">
+        <div className="header-inner container scroll">
+          <Link to="/" aria-label="SOS SMB — Accueil" onClick={() => basculer(false)}>
+            <img className="logo logo-sos" src="/images/logo.jpeg" alt="SOS SMB" />
+          </Link>
+          <div id="linkbar" className="nav-bar">
+            <nav id="menu" className="nav-menu" aria-label="Navigation principale">
+              <Menu fermer={() => basculer(false)} />
             </nav>
-            <a
-              href={'#'}
-              id={'slideout-trigger'}
+            <button
+              id="slideout-trigger"
+              type="button"
+              ref={commande}
               aria-expanded={ouvert}
-              aria-controls={'slideout-menu'}
+              aria-controls="slideout-menu"
+              onClick={() => basculer(true)}
             >
-              <div id={'slideout-bar'}></div>
-              <span className={'visually-hidden'}>{'MENU'}</span>
-            </a>
+              <span id="slideout-bar" className="tw:block" />
+              <span className="visually-hidden">Menu</span>
+            </button>
           </div>
         </div>
       </div>
-      <div id={'slideout-menu'} aria-hidden={!ouvert}>
-        <nav id={'slideout-nav'}>
-          <a href={'/'} className={'footer-logo-link'} aria-label={'SOS SMB — Accueil'}>
-            <img
-              src={'/images/logo.jpeg'}
-              alt={'SOS Santé Mentale et Bien-Être pour Tous'}
-              className={'footer-logo logo-sos'}
-            />
-          </a>
-          <div className={'menu-primary-container'}>
-            <ul id={'menu-primary-1'} className={'menu'}>
-              <li className={'menu-item'}>
-                <a href={'/'}>{'Accueil'}</a>
-              </li>
-              <li className={'menu-item menu-item-has-children parent-menu-item-has-children'}>
-                <a
-                  href={'#'}
-                  role={'button'}
-                  aria-controls={'sos-menu-mobile-association'}
-                  aria-expanded={sousMenu === 'sos-menu-mobile-association'}
-                >
-                  {'Qui sommes-nous'}
-                </a>
-                <ul className={'sub-menu'} id={'sos-menu-mobile-association'}>
-                  <li className={'menu-item'}>
-                    <a href={'/association#histoire'}>{'Notre histoire'}</a>
-                  </li>
-                  <li className={'menu-item'}>
-                    <a href={'/association#mission'}>{'Mission, vision et valeurs'}</a>
-                  </li>
-                  <li className={'menu-item'}>
-                    <a href={'/association#equipe'}>{'Notre équipe'}</a>
-                  </li>
-                </ul>
-              </li>
-              <li className={'menu-item menu-item-has-children parent-menu-item-has-children'}>
-                <a
-                  href={'#'}
-                  role={'button'}
-                  aria-controls={'sos-menu-mobile-programmes'}
-                  aria-expanded={sousMenu === 'sos-menu-mobile-programmes'}
-                >
-                  {'Programmes'}
-                </a>
-                <ul className={'sub-menu'} id={'sos-menu-mobile-programmes'}>
-                  <li className={'menu-item'}>
-                    <a href={'/programmes#soutien'}>{'Nos interventions'}</a>
-                  </li>
-                  <li className={'menu-item'}>
-                    <a href={'/programmes#publics'}>{'Publics concernés'}</a>
-                  </li>
-                  <li className={'menu-item'}>
-                    <a href={'/programmes#partenariats'}>{'Partenariats'}</a>
-                  </li>
-                  <li className={'menu-item'}>
-                    <a href={'/programmes#faq'}>{'Questions fréquentes'}</a>
-                  </li>
-                </ul>
-              </li>
-              <li className={'menu-item menu-item-has-children parent-menu-item-has-children'}>
-                <a
-                  href={'#'}
-                  role={'button'}
-                  aria-controls={'sos-menu-mobile-actualites'}
-                  aria-expanded={sousMenu === 'sos-menu-mobile-actualites'}
-                >
-                  {'Actualités'}
-                </a>
-                <ul className={'sub-menu'} id={'sos-menu-mobile-actualites'}>
-                  <li className={'menu-item'}>
-                    <a href={'/actualites'}>{'Articles et événements'}</a>
-                  </li>
-                  <li className={'menu-item'}>
-                    <a href={'/actualites#galerie'}>{'Galerie'}</a>
-                  </li>
-                </ul>
-              </li>
-              <li className={'menu-item'}>
-                <a href={'/ressources'}>{'S’informer'}</a>
-              </li>
-              <li className={'menu-item'}>
-                <a href={'/contact'}>{'Contact'}</a>
-              </li>
-              <li className={'menu-item highlight'}>
-                <a href={'/don'}>{'Faire un don'}</a>
-              </li>
-            </ul>
+      {ouvert && (
+        <div
+          className="tw:fixed tw:inset-0 tw:z-[10000] tw:bg-black/40"
+          onClick={fermer}
+          aria-hidden="true"
+        />
+      )}
+      <div
+        id="slideout-menu"
+        aria-hidden={!ouvert}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu mobile"
+        className={ouvert ? 'open' : ''}
+        onKeyDown={clavier}
+      >
+        <nav id="slideout-nav" aria-label="Navigation mobile">
+          <button type="button" id="nav-close" ref={quitter} onClick={fermer}>
+            <span className="close-lines1" />
+            <span className="close-lines2" />
+            <span className="visually-hidden">Fermer</span>
+          </button>
+          <Link
+            to="/"
+            className="footer-logo-link"
+            aria-label="SOS SMB — Accueil"
+            onClick={() => basculer(false)}
+          >
+            <img src="/images/logo.jpeg" alt="SOS SMB" className="footer-logo logo-sos" />
+          </Link>
+          <div className="menu-primary-container">
+            {ouvert && <Menu mobile fermer={() => basculer(false)} />}
           </div>
-          <div className={'header-donate-wrap'}>
-            <a href={'/don'} className={'button'}>
-              {'Faire un don'}
-            </a>
-          </div>
-          <div className={'social-icons cf'}>
-            <a className={'social-icon'} aria-disabled={'true'}>
-              <i className={'fa-brands fa-x-twitter'}></i>
-            </a>
-            <a className={'social-icon'} aria-disabled={'true'}>
-              <i className={'fa-brands fa-instagram'}></i>
-            </a>
-            <a className={'social-icon'} aria-disabled={'true'}>
-              <i className={'fa-brands fa-facebook-f'}></i>
-            </a>
-            <a className={'social-icon'} aria-disabled={'true'}>
-              <i className={'fa-brands fa-youtube'}></i>
-            </a>
-            <a className={'social-icon'} aria-disabled={'true'}>
-              <i className={'fa-brands fa-linkedin-in'}></i>
-            </a>
-          </div>
-          <a href={'#'} id={'nav-close'}>
-            <div className={'close-lines1'}></div>
-            <div className={'close-lines2'}></div>
-            <span className={'visually-hidden'}>{'FERMER'}</span>
-          </a>
         </nav>
       </div>
     </header>

@@ -1,10 +1,3 @@
-/* Navigation et carrousel pilotés par React. */
-#linkbar li:focus-within > .sub-menu,
-.site-header #linkbar li:has(> a[aria-expanded='true']) > .sub-menu {
-  opacity: 1 !important;
-  z-index: 5 !important;
-  overflow: visible !important;
-}
 .site-header[data-ouvert='oui'] #slideout-menu {
   display: block;
   visibility: visible;
@@ -15,21 +8,11 @@
   bottom: 0;
   width: min(85vw, 380px);
   overflow-y: auto;
-  background: #174b35;
+  background: var(--tw-color-sos-fonce);
   padding: 1.5rem;
 }
 .site-header[data-ouvert='oui'] #slideout-nav {
   display: block;
-}
-.site-header #slideout-nav li:has(> a[aria-expanded='true']) > .sub-menu {
-  opacity: 1 !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-#slideout-menu #nav-close {
-  display: block;
-  color: white;
-  padding: 1rem 0;
 }
 .sos-piste {
   display: flex !important;
@@ -60,4 +43,119 @@
 /* Les ornements peuvent dépasser le bord de la bannière. */
 body {
   overflow-x: clip;
+}
+.site-header button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.site-header #linkbar ul.nav-list li ul[hidden],
+.site-header #slideout-menu ul.sub-menu[hidden] {
+  display: none !important;
+}
+.site-header #linkbar ul.nav-list li ul.active {
+  pointer-events: auto;
+  overflow: visible !important;
+}
+main a.button:not(.button-green) {
+  color: var(--tw-color-sos-fonce);
+}
+.site-header #slideout-nav .sub-menu a {
+  color: white;
+}
+.site-header button#nav-close {
+  padding: 0;
+}
+.site-header :focus-visible,
+footer :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+#site-footer .bottom-footer-right ul.menu > li > a,
+#site-footer .social-icons h2 a {
+  color: #ffca5a;
+}
+#site-footer #credits a {
+  text-decoration: underline;
+}
+#site-footer .footer-logo-link {
+  text-decoration: none;
+}
+.titre-affiche {
+  font-size: 4rem;
+  line-height: 1.2;
+  margin-bottom: 0.67em;
+}
+@media (max-width: 575px) {
+  .titre-affiche {
+    font-size: 5rem;
+  }
+}
+#main section[id] {
+  scroll-margin-top: 125px;
+}
+#main:focus,
+#main section:focus {
+  outline: none;
+}
+#main .carousel-container {
+  position: relative;
+}
+#main .carousel-container button {
+  position: absolute;
+  top: 40%;
+  height: 44px;
+  width: 44px;
+  background: var(--tw-color-sos-fonce);
+  border: 0;
+  border-radius: 50%;
+  font-size: 36px;
+  line-height: 1;
+  color: white;
+  z-index: 1;
+  cursor: pointer;
+}
+#main .carousel-container button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.carrousel-precedent {
+  left: -18px;
+}
+.carrousel-suivant {
+  right: -18px;
+}
+.site-header button {
+  border-radius: 0;
+  text-transform: inherit;
+}
+#linkbar nav button {
+  text-transform: uppercase;
+}
+#main .carousel-container button {
+  padding: 0;
+  letter-spacing: 0;
+}
+#main a.button:not(.button-green):is(:focus, :hover) {
+  color: white;
+}
+@media (max-width: 767px) {
+  .section-sos-carousel .sos-carousel {
+    width: calc(100% - 50px);
+    margin-left: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header *,
+  .site-header *::after,
+  .site-header *::before,
+  .button,
+  button {
+    transition: none !important;
+    animation: none !important;
+  }
 }

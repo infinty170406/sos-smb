@@ -9,7 +9,8 @@ export const courriels = (
 )
   .split(',')
   .map((adresse: string) => adresse.trim())
-  .filter(Boolean) as string[];
+  .filter((adresse: string) => /^[^\s@<>?&]+@[^\s@<>?&]+\.[a-z]{2,}$/i.test(adresse)) as string[];
+if (!courriels.length) courriels.push('sos.smb5@gmail.com');
 export const contactTechnique = import.meta.env.VITE_CONTACT_TECHNIQUE ?? 'levisdially@gmail.com';
 export const reseaux = Object.entries({
   Facebook: import.meta.env.VITE_FACEBOOK,

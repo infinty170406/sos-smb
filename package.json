@@ -11,8 +11,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run tests",
-    "verifier": "npm run build && npm test",
-    "formater": "prettier --write src tests vite.config.ts"
+    "verifier": "npm run lint && npm run build && npm run couverture && npm run parcours",
+    "formater": "prettier --write src tests parcours vite.config.ts playwright.config.ts eslint.config.js",
+    "lint": "eslint src tests parcours vite.config.ts playwright.config.ts --max-warnings=0",
+    "couverture": "vitest run tests --coverage",
+    "parcours": "playwright test"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,14 +23,21 @@
     "react-router-dom": "^7.9.5"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.1.14",
     "@types/node": "^24.19.5",
     "@types/react": "^18.3.24",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^5.0.4",
+    "@vitest/coverage-v8": "^4.1.12",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "prettier": "^3.6.2",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
     "vite": "^7.3.1",
     "vitest": "^4.0.5"
   }

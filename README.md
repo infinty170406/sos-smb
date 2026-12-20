@@ -1,37 +1,59 @@
 # SOS SMB
 
-Site public de SOS Santé Mentale et Bien-Être pour Tous, développé avec React 18, TypeScript, Vite et Tailwind CSS 4.
+Site public de SOS Santé Mentale et Bien-Être pour Tous. Le projet utilise React 18, TypeScript en mode strict, React Router, Tailwind CSS 4 et Vite.
 
-## Démarrage
+## Démarrage local
+
+Utiliser Node.js 24 et npm. Depuis la racine du dépôt, installer les dépendances verrouillées puis démarrer Vite.
 
 ```bash
 npm ci
 npm run dev
 ```
 
+Le fichier `index.html` initialise l’application. Les pages sont rendues par React. Les polices, les photos et la vidéo de présentation sont servies localement.
+
+## Vérifications
+
+Installer Chromium une fois puis lancer les contrôles avec les variables de démonstration du dépôt. Le navigateur de test ne doit pas envoyer de données réelles à une API.
+
 ```bash
+npx playwright install --with-deps chromium
 npm run verifier
-npm run preview
+npm audit
 ```
 
-## Organisation
+| Commande | Vérification |
+| --- | --- |
+| `npm run lint` | ESLint, TypeScript et règles des hooks React |
+| `npm run build` | Typage et compilation de production vers `dist/` |
+| `npm test` | Tests unitaires et contrats simulés avec Vitest |
+| `npm run couverture` | Couverture des tests Vitest par V8 |
+| `npm run parcours` | Scénarios Playwright sur la dernière compilation et contrôles axe-core |
+| `npm run preview` | Prévisualisation locale avec les en-têtes de sécurité de Vercel |
 
-- `src/entree.tsx` initialise React et la navigation.
-- `src/site/` contient l’accueil, les menus, le pied de page et les composants de présentation des pages.
-- `src/pages/` regroupe les pages et leurs interactions.
-- `src/contenus/` contient les textes, les données et la sélection des photographies.
-- `src/services/` contient les échanges avec l’API.
-- `src/styles/tailwind.css` configure Tailwind CSS 4. Les styles complémentaires préservent les dispositions et les points de rupture du site.
-- `public/` contient les médias locaux.
+Le navigateur de test peut aussi être choisi avec `CHROMIUM_PATH`. La configuration d’intégration continue se trouve dans `.github/workflows/verification.yml`.
 
-Le site est rendu par React. Le seul fichier HTML d’entrée est `index.html`, nécessaire au démarrage de Vite. Aucune capture HTML n’est chargée pendant la compilation ou dans le navigateur.
+## Où intervenir
 
-## Pages
+| Répertoire | Responsabilité |
+| --- | --- |
+| `src/site/` | En-tête, pied de page, métadonnées, déplacements du focus et ancres |
+| `src/pages/` | Accueil, association, programmes, catalogues, articles, contact, don et informations légales |
+| `src/composants/` | Bannières, colonnes, grilles et carrousel partagés |
+| `src/fonctionnalites/` | Formulaires, consentement, filtres, mentions, FAQ et montants |
+| `src/contenus/` | Textes, articles, catalogue de photographies et coordonnées locales |
+| `src/services/` | Contrat TypeScript, validation des réponses et accès HTTP |
+| `src/styles/` | Thème Tailwind préfixé `tw:`, mise en page et adaptations aux écrans |
+| `tests/` et `parcours/` | Tests unitaires et scénarios navigateur |
 
-Les pages sont accessibles sur `/association`, `/programmes`, `/actualites`, `/ressources`, `/don`, `/contact`, `/mentions-legales` et `/confidentialite`. Les articles disposent de leurs propres adresses.
+## Configuration de publication
 
-## API et publication
+Copier `.env.exemple` vers `.env.local` uniquement pour personnaliser l’installation. Chaque variable commençant par `VITE_` est publique et intégrée à la compilation. Recompiler après modification.
 
-Copier `.env.exemple` vers `.env.local` et renseigner les variables nécessaires. Sans URL d’API, le site fonctionne en démonstration. Le formulaire prépare un brouillon dans la messagerie de l’utilisateur. Voir `documentation/API.md` pour le contrat et `documentation/PHOTOGRAPHIES.md` pour les sources des photographies.
+- Renseigner `VITE_URL_SITE` avec l’origine HTTPS du domaine officiel, sans chemin. Sur Vercel en production, le domaine de production fourni par la plateforme sert de repli. La compilation génère alors `robots.txt` et `sitemap.xml`. Les aperçus Vercel et les compilations sans domaine demandent la désindexation.
+- Laisser `VITE_API_URL` vide pour utiliser les contenus locaux et préparer les brouillons dans la messagerie de la personne. La transmission en ligne nécessite le serveur décrit dans [le contrat d’API](documentation/API.md).
+- Renseigner `VITE_ORIGINES_IMAGES` avec les seules origines HTTPS autorisées pour les photos du serveur, séparées par des virgules. Par défaut, seules les photos locales sont acceptées.
+- Chaque moyen de don requiert le numéro vérifié et le nom du bénéficiaire. Sans cette paire, le site invite à contacter l’association. Le site ne traite aucun paiement.
 
-Avant publication, faire valider les coordonnées, les informations légales, les modalités de don et les droits de réutilisation des médias et des polices.
+Consulter [les vérifications de mise en ligne](documentation/SUIVI.md) et [les sources des photographies](documentation/PHOTOGRAPHIES.md).

@@ -1,39 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { EnteteSite } from '../src/site/EnteteSite';
 import { PiedSite } from '../src/site/PiedSite';
 
 describe('navigation SOS SMB', () => {
-  it('relie les logos à l’accueil et propose les pages locales', () => {
-    const entete = renderToStaticMarkup(
-      <EnteteSite ouvert={false} basculer={() => {}} sousMenu={null} definirSousMenu={() => {}} />,
+  it('relie les logos et les menus aux rubriques', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <EnteteSite />
+        <PiedSite />
+      </MemoryRouter>,
     );
-    expect(entete).toContain('href="/"');
-    expect(entete).toContain('src="/images/logo.jpeg"');
-    for (const chemin of [
-      '/association',
-      '/programmes',
-      '/actualites',
-      '/ressources',
-      '/contact',
-      '/don',
-    ]) {
-      expect(entete).toContain('href="' + chemin);
-    }
-    expect(entete).not.toMatch(/href="https?:\/\//);
-  });
-
-  it('indique l’état du menu mobile et des sous-menus', () => {
-    const entete = renderToStaticMarkup(
-      <EnteteSite
-        ouvert
-        basculer={() => {}}
-        sousMenu="sos-menu-mobile-programmes"
-        definirSousMenu={() => {}}
-      />,
-    );
-    expect(entete).toContain('id="slideout-menu" aria-hidden="false"');
-    expect(entete).toContain('aria-controls="sos-menu-mobile-programmes" aria-expanded="true"');
-    expect(renderToStaticMarkup(<PiedSite />)).toContain('SOS SMB');
+    expect(html.match(/href="\/"[^>]*><img/g)).toHaveLength(3);
+    for (const url of [
+      'association',
+      'programmes',
+      'actualites',
+      'ressources',
+      'contact',
+      'don',
+      'confidentialite',
+      'mentions-legales',
+    ])
+      expect(html).toContain('href="/' + url);
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="slideout-menu"');
   });
 });

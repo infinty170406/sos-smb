@@ -1,6 +1,8 @@
 import type { Article, Contenus, Langue, Message, Temoignage } from './modeles';
 
-export const adresseApi = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
+import { baseApi, originesImages, imageAutorisee } from './configuration';
+const autorisees = originesImages(import.meta.env.VITE_ORIGINES_IMAGES);
+export const adresseApi = baseApi(import.meta.env.VITE_API_URL);
 export const demonstration = !adresseApi;
 
 async function requete(chemin: string, options: RequestInit = {}) {
@@ -13,9 +15,11 @@ async function requete(chemin: string, options: RequestInit = {}) {
     },
     signal: options.signal ?? AbortSignal.timeout(15000),
     redirect: 'error',
+    cache: 'no-store',
     referrerPolicy: 'no-referrer',
   });
-  if (!reponse.ok) throw new Error('Requête refusée');
+  if (!reponse.ok || reponse.headers.get('content-type')?.toLowerCase().includes('text/html'))
+    throw new Error('Requête refusée');
   return reponse;
 }
 
@@ -26,7 +30,7 @@ function texte(v: unknown): v is string {
   return typeof v === 'string';
 }
 function photo(v: unknown) {
-  return v === undefined || (texte(v) && /^(https:\/\/|\/(?!\/))/.test(v));
+  return v === undefined || (texte(v) && imageAutorisee(v, autorisees));
 }
 function article(v: unknown): v is Article {
   return (
@@ -87,12 +91,15 @@ export async function chargerContenus(langue: Langue, signal: AbortSignal) {
   return resultat;
 }
 export async function envoyerMessage(message: Message) {
+  if (!message.consentement) throw new Error('Consentement requis');
   await requete('/contact', { method: 'POST', body: JSON.stringify(message) });
 }
 export async function proposerTemoignage(temoignage: Temoignage & { consentement: boolean }) {
+  if (!temoignage.consentement) throw new Error('Consentement requis');
   await requete('/temoignages', { method: 'POST', body: JSON.stringify(temoignage) });
 }
 export async function modifierMention(id: string, ajouter: boolean) {
+  if (!/^[a-z0-9-]+$/i.test(id)) throw new Error('Identifiant invalide');
   await requete('/actualites/' + encodeURIComponent(id) + '/mention', {
     method: ajouter ? 'PUT' : 'DELETE',
   });

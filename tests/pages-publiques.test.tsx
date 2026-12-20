@@ -9,7 +9,7 @@ import {
   tempsLecture,
 } from '../src/contenus/pagesPubliques';
 import { InterfacesPubliques } from '../src/pages/InterfacesPubliques';
-import { pagesReference } from '../src/contenus/textesInterfaces';
+import { pages } from '../src/contenus/metadonnees';
 
 function rendu(url: string) {
   return renderToStaticMarkup(
@@ -30,24 +30,16 @@ describe('navigation des interfaces SOS SMB', () => {
     const avertissements = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
       const pages = [
-        ['/association', 'Notre histoire', 'section-strongminds-single-column'],
-        ['/programmes', 'Comment demander un soutien', 'section-strongminds-hero'],
+        ['/association', 'Notre histoire', 'section-sos-single-column'],
+        ['/programmes', 'Comment demander un soutien', 'section-sos-hero'],
         ['/actualites', 'Actualités', 'archive-all-posts'],
         ['/ressources', 'Bibliothèque de ressources', 'archive-all-posts'],
-        ['/don', 'Mobile Money', 'section-strongminds-two-column'],
+        ['/don', 'Mobile Money', 'section-sos-two-column'],
         ['/contact', 'Demande urgente', 'sos-formulaire'],
-        ['/mentions-legales', 'Association éditrice', 'section-strongminds-single-column'],
-        ['/confidentialite', 'Données de contact', 'section-strongminds-single-column'],
-        [
-          '/actualites/' + actualites[0].id,
-          actualites[0].titre,
-          'section-strongminds-single-column',
-        ],
-        [
-          '/ressources/' + ressources[0].id,
-          ressources[0].titre,
-          'section-strongminds-single-column',
-        ],
+        ['/mentions-legales', 'Association éditrice', 'section-sos-single-column'],
+        ['/confidentialite', 'Données de contact', 'section-sos-single-column'],
+        ['/actualites/' + actualites[0].id, actualites[0].titre, 'section-sos-single-column'],
+        ['/ressources/' + ressources[0].id, ressources[0].titre, 'section-sos-single-column'],
       ];
       for (const [url, libelle, structure] of pages) {
         const html = rendu(url);
@@ -55,7 +47,7 @@ describe('navigation des interfaces SOS SMB', () => {
         expect(html, url).toContain(structure);
         expect(html.match(/<main id="main"/g), url).toHaveLength(1);
         expect(html.match(/id="content-wrapper"/g), url).toHaveLength(1);
-        expect(html, url).not.toMatch(/(?:src|href)="https?:\/\/(?:www\.)?strongminds\.org/);
+        expect(html.match(/<h1[ >]/g), url).toHaveLength(1);
       }
       const erreurs = avertissements.mock.calls.filter(
         ([message]) => !String(message).includes('useLayoutEffect'),
@@ -67,7 +59,7 @@ describe('navigation des interfaces SOS SMB', () => {
   });
 
   it('rend chaque section déclarée sur sa page', () => {
-    for (const chemin of Object.keys(pagesReference)) {
+    for (const chemin of Object.keys(pages).filter((p) => p !== '/')) {
       expect(() => rendu(chemin)).not.toThrow();
     }
   });

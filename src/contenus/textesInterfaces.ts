@@ -13,13 +13,13 @@ const contact = action('Nous contacter', '/contact');
 const programmes = action('Découvrir nos programmes', '/programmes');
 const ressources = action('Consulter les ressources', '/ressources');
 const visuels = {
-  accueil: '/images/sos/accueil.webp',
-  ecoute: '/images/sos/ecoute.webp',
-  groupe: '/images/groupe.webp',
-  atelier: '/images/sos/atelier.webp',
-  formation: '/images/sos/formation.webp',
-  jeunesse: '/images/sos/jeunesse.webp',
-  travail: '/images/sos/travail.webp',
+  accueil: '/images/pexels/ecoute-01.webp',
+  ecoute: '/images/pexels/ecoute-01.webp',
+  groupe: '/images/pexels/communaute-03.webp',
+  atelier: '/images/pexels/formation-01.webp',
+  formation: '/images/pexels/formation-04.webp',
+  jeunesse: '/images/pexels/formation-10.webp',
+  travail: '/images/pexels/travail-01.webp',
 };
 
 export const pagesReference: Record<string, SectionReference[]> = {

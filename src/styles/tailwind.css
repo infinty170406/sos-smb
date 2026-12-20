@@ -1,0 +1,13 @@
+/* Les styles de base personnalisés sont conservés. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tw) source(none);
+@source "../entree.tsx";
+@source "../site";
+@source "../pages";
+
+@theme {
+  --color-sos-vert: #287544;
+  --color-sos-fonce: #174b35;
+  --color-sos-clair: #dcebdc;
+  --color-sos-or: #f4b438;
+}

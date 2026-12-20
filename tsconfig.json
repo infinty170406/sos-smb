@@ -19,12 +19,12 @@
     "types": [
       "vite/client"
     ],
-    "allowJs": true,
-    "checkJs": false,
+    "allowJs": false,
     "resolveJsonModule": true
   },
   "include": [
     "src",
-    "tests"
+    "tests",
+    "vite.config.ts"
   ]
 }

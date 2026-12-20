@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 import { exemples } from '../src/contenus/exemples';
-import { filtrer, tempsLecture } from '../src/publications/recherche';
+import { filtrerPublications as filtrer, tempsLecture } from '../src/contenus/pagesPubliques';
 const { ressources } = exemples((fr) => fr);
 it('combine les filtres et ignore la casse, les accents et les espaces', () => {
   expect(filtrer(ressources, ' ECHANGE ', 'Soutien').map((a) => a.id)).toEqual(['premier-contact']);

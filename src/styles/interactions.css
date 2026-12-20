@@ -1,0 +1,63 @@
+/* Navigation et carrousel pilotés par React. */
+#linkbar li:focus-within > .sub-menu,
+.site-header #linkbar li:has(> a[aria-expanded='true']) > .sub-menu {
+  opacity: 1 !important;
+  z-index: 5 !important;
+  overflow: visible !important;
+}
+.site-header[data-ouvert='oui'] #slideout-menu {
+  display: block;
+  visibility: visible;
+  position: fixed;
+  z-index: 10001;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(85vw, 380px);
+  overflow-y: auto;
+  background: #174b35;
+  padding: 1.5rem;
+}
+.site-header[data-ouvert='oui'] #slideout-nav {
+  display: block;
+}
+.site-header #slideout-nav li:has(> a[aria-expanded='true']) > .sub-menu {
+  opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+#slideout-menu #nav-close {
+  display: block;
+  color: white;
+  padding: 1rem 0;
+}
+.sos-piste {
+  display: flex !important;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.sos-piste::-webkit-scrollbar {
+  display: none;
+}
+.sos-piste .single-slide {
+  flex: 0 0 calc(33.333% - 80px);
+  min-width: 0;
+  margin: 0 40px;
+}
+@media (max-width: 1023px) {
+  .sos-piste .single-slide {
+    flex-basis: calc(50% - 40px);
+    margin: 0 20px;
+  }
+}
+@media (max-width: 767px) {
+  .sos-piste .single-slide {
+    flex-basis: calc(100% - 40px);
+  }
+}
+
+/* Les ornements peuvent dépasser le bord de la bannière. */
+body {
+  overflow-x: clip;
+}

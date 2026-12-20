@@ -3,8 +3,8 @@ import type { Contenus, Traduire } from '../services/modeles';
 // Contenus de démonstration fondés sur les documents institutionnels.
 // Aucun événement futur, témoignage ou chiffre d’impact n’est simulé.
 export function exemples(t: Traduire): Contenus {
-  const ecoute = '/images/ecoute.webp';
-  const groupe = '/images/groupe.webp';
+  const ecoute = '/images/pexels/ecoute-01.webp';
+  const groupe = '/images/pexels/communaute-03.webp';
   return {
     textes: {},
     temoignages: [],

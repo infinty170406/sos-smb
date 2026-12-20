@@ -1,22 +1,42 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { ModeleReference } from '../migration/ModeleReference';
+import { ModelePage } from '../site/ModelePage';
 import { pagesReference, type SectionReference } from '../contenus/textesInterfaces';
 import { choisirPhotographie } from '../contenus/photographies';
 import {
-  Carrousel, Catalogue, Contact, Don, Equipe, Galerie, Questions, PublicationActions,
-  Reseaux, Temoignages, donneesInitiales, type DonneesPubliques,
+  Carrousel,
+  Catalogue,
+  Contact,
+  Don,
+  Equipe,
+  Galerie,
+  Questions,
+  PublicationActions,
+  Reseaux,
+  Temoignages,
+  donneesInitiales,
+  type DonneesPubliques,
 } from './ComposantsInterfaces';
 import { chargerContenus, demonstration } from '../services/api';
-import '../styles/reference-pages.css';
+import '../styles/pages.css';
 
 const titresPages: Record<string, string> = {
-  '/association': 'Qui sommes-nous', '/programmes': 'Nos programmes', '/actualites': 'Actualités',
-  '/ressources': 'S’informer', '/don': 'Faire un don', '/contact': 'Contact',
-  '/mentions-legales': 'Mentions légales', '/confidentialite': 'Politique de confidentialité',
+  '/association': 'Qui sommes-nous',
+  '/programmes': 'Nos programmes',
+  '/actualites': 'Actualités',
+  '/ressources': 'S’informer',
+  '/don': 'Faire un don',
+  '/contact': 'Contact',
+  '/mentions-legales': 'Mentions légales',
+  '/confidentialite': 'Politique de confidentialité',
 };
 const galerie: SectionReference[] = [
-  { modele: 'about-1', ancre: 'galerie', titres: ['Galerie'], textes: ['Illustrations et images publiées par SOS SMB.'] },
+  {
+    modele: 'about-1',
+    ancre: 'galerie',
+    titres: ['Galerie'],
+    textes: ['Illustrations et images publiées par SOS SMB.'],
+  },
   { modele: 'multimedia-1' },
 ];
 const archive = (titre: string): SectionReference => ({ modele: 'archive', titres: [titre] });
@@ -29,13 +49,15 @@ const bannieres = new Map([
 ]);
 
 function EnveloppeArticle({ children }: { children: ReactNode }) {
-  return <div id="content-wrapper">
-    <div className="content">
-      <article className="entry entry-single">
-        <div className="entry-content">{children}</div>
-      </article>
+  return (
+    <div id="content-wrapper">
+      <div className="content">
+        <article className="entry entry-single">
+          <div className="entry-content">{children}</div>
+        </article>
+      </div>
     </div>
-  </div>;
+  );
 }
 
 function PageStructuree({ chemin, donnees }: { chemin: string; donnees: DonneesPubliques }) {
@@ -54,52 +76,90 @@ function PageStructuree({ chemin, donnees }: { chemin: string; donnees: DonneesP
     temoignages: <Temoignages temoignages={donnees.temoignages} />,
   };
   function rendreSection(section: SectionReference, index: number) {
-      const sujet = [titresPages[chemin], ...(section.titres || []), ...(section.textes || [])].join(' ');
-      const contenu = {
-        ...section,
-        visuel: index === 0 && banniere ? banniere : choisirPhotographie(sujet, utilisations, index),
-      };
-      const cleTexte = chemin.slice(1);
-      if (index === 0 && donnees.textes[cleTexte]) {
-        if (chemin === '/contact' || chemin === '/mentions-legales' || chemin === '/confidentialite') contenu.textes = [donnees.textes[cleTexte], ...(section.textes || []).slice(1)];
-        else contenu.textes = [donnees.textes[cleTexte], ...(section.textes || []).slice(1)];
-      }
-      return <ModeleReference key={section.modele + index} contenu={contenu} slots={slots} />;
+    const sujet = [titresPages[chemin], ...(section.titres || []), ...(section.textes || [])].join(
+      ' ',
+    );
+    const contenu = {
+      ...section,
+      visuel: index === 0 && banniere ? banniere : choisirPhotographie(sujet, utilisations, index),
+    };
+    const cleTexte = chemin.slice(1);
+    if (index === 0 && donnees.textes[cleTexte]) {
+      if (chemin === '/contact' || chemin === '/mentions-legales' || chemin === '/confidentialite')
+        contenu.textes = [donnees.textes[cleTexte], ...(section.textes || []).slice(1)];
+      else contenu.textes = [donnees.textes[cleTexte], ...(section.textes || []).slice(1)];
+    }
+    return <ModelePage key={section.modele + index} contenu={contenu} slots={slots} />;
   }
-  if (chemin === '/actualites') return <>
-    <ModeleReference contenu={archive('Actualités')} slots={slots} />
-    <div className="entry-content">{galerie.map(rendreSection)}</div>
-  </>;
-  return <>
-    <EnveloppeArticle>
-    {['/programmes', '/don', '/ressources'].includes(chemin) && <h1 className="tw:sr-only">{titresPages[chemin]}</h1>}
-    {(pagesReference[chemin] || []).map(rendreSection)}
-    {chemin === '/ressources' && <ModeleReference contenu={archive('Bibliothèque de ressources')} slots={slots} secondaire />}
-    {chemin === '/contact' && <div className="container container-small"><Reseaux /></div>}
-    {['/mentions-legales', '/confidentialite'].includes(chemin) && <div className="container container-small">
-      <a className="button button-green" href="mailto:sos.smb5@gmail.com">Contacter SOS SMB</a>
-    </div>}
-    </EnveloppeArticle>
-  </>;
+  if (chemin === '/actualites')
+    return (
+      <>
+        <ModelePage contenu={archive('Actualités')} slots={slots} />
+        <div className="entry-content">{galerie.map(rendreSection)}</div>
+      </>
+    );
+  return (
+    <>
+      <EnveloppeArticle>
+        {['/programmes', '/don', '/ressources'].includes(chemin) && (
+          <h1 className="tw:sr-only">{titresPages[chemin]}</h1>
+        )}
+        {(pagesReference[chemin] || []).map(rendreSection)}
+        {chemin === '/ressources' && (
+          <ModelePage contenu={archive('Bibliothèque de ressources')} slots={slots} secondaire />
+        )}
+        {chemin === '/contact' && (
+          <div className="container container-small">
+            <Reseaux />
+          </div>
+        )}
+        {['/mentions-legales', '/confidentialite'].includes(chemin) && (
+          <div className="container container-small">
+            <a className="button button-green" href="mailto:sos.smb5@gmail.com">
+              Contacter SOS SMB
+            </a>
+          </div>
+        )}
+      </EnveloppeArticle>
+    </>
+  );
 }
 
-function Publication({ type, donnees }: { type: 'actualites' | 'ressources'; donnees: DonneesPubliques }) {
+function Publication({
+  type,
+  donnees,
+}: {
+  type: 'actualites' | 'ressources';
+  donnees: DonneesPubliques;
+}) {
   const { id } = useParams();
-  const publication = donnees[type].find(p => p.id === id);
+  const publication = donnees[type].find((p) => p.id === id);
   if (!publication) return <Introuvable />;
-  return <EnveloppeArticle>
-    <ModeleReference contenu={{
-      modele: 'strongminds-privacy-policy-0', titres: [publication.titre],
-      textes: [publication.resume, ...publication.paragraphes],
-    }} />
-    <PublicationActions key={publication.id} publication={publication} type={type} />
-  </EnveloppeArticle>;
+  return (
+    <EnveloppeArticle>
+      <ModelePage
+        contenu={{
+          modele: 'strongminds-privacy-policy-0',
+          titres: [publication.titre],
+          textes: [publication.resume, ...publication.paragraphes],
+        }}
+      />
+      <PublicationActions key={publication.id} publication={publication} type={type} />
+    </EnveloppeArticle>
+  );
 }
 
 function Introuvable() {
-  return <EnveloppeArticle><ModeleReference contenu={{
-    modele: 'contact-0', titres: ['Page introuvable'],
-  }} /></EnveloppeArticle>;
+  return (
+    <EnveloppeArticle>
+      <ModelePage
+        contenu={{
+          modele: 'contact-0',
+          titres: ['Page introuvable'],
+        }}
+      />
+    </EnveloppeArticle>
+  );
 }
 
 export function InterfacesPubliques() {
@@ -109,19 +169,41 @@ export function InterfacesPubliques() {
   useEffect(() => {
     if (demonstration) return;
     const controleur = new AbortController();
-    chargerContenus('fr', controleur.signal).then(definirDonnees).catch(() => {
-      if (!controleur.signal.aborted) definirAvertissement('Les contenus actualisés sont momentanément indisponibles.');
-    });
+    chargerContenus('fr', controleur.signal)
+      .then(definirDonnees)
+      .catch(() => {
+        if (!controleur.signal.aborted)
+          definirAvertissement('Les contenus actualisés sont momentanément indisponibles.');
+      });
     return () => controleur.abort();
   }, []);
-  return <main id="main" className="sos-reference tw:block" tabIndex={-1}>
+  return (
+    <main id="main" className="sos-reference tw:block" tabIndex={-1}>
       {avertissement && <p role="status">{avertissement}</p>}
       <Routes>
-        {Object.keys(titresPages).map(chemin => <Route key={chemin} path={chemin}
-          element={<PageStructuree key={chemin + (chemin === '/contact' ? search : '')} chemin={chemin} donnees={donnees} />} />)}
-        <Route path="/actualites/:id" element={<Publication key={pathname} type="actualites" donnees={donnees} />} />
-        <Route path="/ressources/:id" element={<Publication key={pathname} type="ressources" donnees={donnees} />} />
+        {Object.keys(titresPages).map((chemin) => (
+          <Route
+            key={chemin}
+            path={chemin}
+            element={
+              <PageStructuree
+                key={chemin + (chemin === '/contact' ? search : '')}
+                chemin={chemin}
+                donnees={donnees}
+              />
+            }
+          />
+        ))}
+        <Route
+          path="/actualites/:id"
+          element={<Publication key={pathname} type="actualites" donnees={donnees} />}
+        />
+        <Route
+          path="/ressources/:id"
+          element={<Publication key={pathname} type="ressources" donnees={donnees} />}
+        />
         <Route path="*" element={<Introuvable />} />
       </Routes>
-  </main>;
+    </main>
+  );
 }

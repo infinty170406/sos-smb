@@ -1,10 +1,11 @@
-import { createElement, useLayoutEffect } from 'react';
+import { createElement, Fragment, useLayoutEffect } from 'react';
 import { convertirAttributs } from './attributs';
 
 // Les conteneurs et les sections appartiennent à React. Le contenu interne des
 // sections reste issu de la capture pendant cette première étape de migration.
-function Bloc({ element }) {
+function Bloc({ element, masquer = false }) {
   const attributs = convertirAttributs(element);
+  if (masquer) attributs.className = [attributs.className, 'sos-accueil-masque'].filter(Boolean).join(' ');
   // Les blocs HTML concernés sont affichés en bloc par défaut. Les règles
   // spécifiques de la capture restent prioritaires sur cette utilité Tailwind.
   if (element.matches('main, .entry-content, .layout-section')) {
@@ -50,9 +51,14 @@ function initialiserInteractions(documentCapture) {
   return () => scripts.forEach((script) => script.remove());
 }
 
-export function Capture({ documentCapture }) {
+export function Capture({ documentCapture, accueil, contenuPage }) {
   useLayoutEffect(() => initialiserInteractions(documentCapture), [documentCapture]);
   return Array.from(documentCapture.body.children)
     .filter((element) => element.localName !== 'script')
-    .map((element, index) => <Bloc key={element.id || index} element={element} />);
+    .map((element, index) => element.localName === 'main' ? (
+      <Fragment key={element.id || index}>
+        <Bloc element={element} masquer={!accueil} />
+        {!accueil && contenuPage}
+      </Fragment>
+    ) : <Bloc key={element.id || index} element={element} />);
 }

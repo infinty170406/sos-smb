@@ -1,6 +1,9 @@
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
 import { Component, useEffect, useState } from 'react';
+import { BrowserRouter, useLocation, useNavigate } from 'react-router-dom';
+import { InterfacesPubliques } from './pages/InterfacesPubliques';
+import { appliquerNavigationLocale } from './contenus/navigationLocale';
 import { Capture } from './migration/Capture';
 import { appliquerTextes } from './contenus/appliquerTextes';
 import { appliquerLogo } from './contenus/appliquerLogo';
@@ -35,7 +38,54 @@ class GardeErreur extends Component {
   }
 }
 
+function NavigationSite() {
+  const naviguer = useNavigate();
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    function intercepter(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const lien = event.target.closest?.('a[href]');
+      if (!lien || lien.target || lien.hasAttribute('download')) return;
+      const adresse = lien.getAttribute('href');
+      if (!adresse || adresse.startsWith('#')) return;
+      const url = new URL(adresse, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      event.preventDefault();
+      naviguer(url.pathname + url.search + url.hash);
+    }
+    document.addEventListener('click', intercepter);
+    return () => document.removeEventListener('click', intercepter);
+  }, [naviguer]);
+
+  useEffect(() => {
+    const accueil = pathname === '/';
+    document.body.classList.toggle('sos-page-interieure', !accueil);
+    const lienContenu = document.querySelector('header a[href="#main"], header a[href="#contenu-page"]');
+    lienContenu?.setAttribute('href', accueil ? '#main' : '#contenu-page');
+    const titres = {
+      '/association': 'Qui sommes-nous', '/programmes': 'Nos programmes',
+      '/actualites': 'Actualités', '/ressources': 'S’informer', '/don': 'Faire un don',
+      '/contact': 'Contact', '/mentions-legales': 'Mentions légales',
+      '/confidentialite': 'Politique de confidentialité',
+    };
+    document.title = accueil ? 'SOS SMB — Santé mentale et bien-être pour tous' : (titres[pathname] || 'SOS SMB') + ' — SOS SMB';
+    const cadre = requestAnimationFrame(() => {
+      if (hash) {
+        const cible = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (cible) { cible.scrollIntoView(); return; }
+      }
+      window.scrollTo(0, 0);
+      if (accueil) window.dispatchEvent(new Event('resize'));
+    });
+    return () => cancelAnimationFrame(cadre);
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function Application() {
+  const { pathname } = useLocation();
   const [documentCapture, definirDocument] = useState(null);
   const [erreur, definirErreur] = useState(false);
 
@@ -53,6 +103,7 @@ function Application() {
         appliquerLogo(document);
         appliquerCouleurs(document);
         appliquerImages(document);
+        appliquerNavigationLocale(document);
         definirDocument(document);
       })
       .catch((cause) => {
@@ -72,12 +123,20 @@ function Application() {
       document.body,
     );
   }
-  return createPortal(<Capture documentCapture={documentCapture} />, document.body);
+  return createPortal(
+    <>
+      <NavigationSite />
+      <Capture documentCapture={documentCapture} accueil={pathname === '/'} contenuPage={<InterfacesPubliques />} />
+    </>,
+    document.body,
+  );
 }
 
 // Le portail conserve les enfants directs de body attendus par les styles de référence.
 createRoot(document.createElement('div')).render(
-  <GardeErreur>
-    <Application />
-  </GardeErreur>,
+  <BrowserRouter>
+    <GardeErreur>
+      <Application />
+    </GardeErreur>
+  </BrowserRouter>,
 );

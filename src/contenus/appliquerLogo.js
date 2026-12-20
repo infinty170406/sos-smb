@@ -15,7 +15,7 @@ export function appliquerLogo(documentCapture) {
     const adresse = lien.getAttribute('href') || '';
     if (/^https?:\/\/(?:www\.)?strongminds\.org\/donate\/?(?:[?#].*)?$/i.test(adresse)) {
       const estBanniere = lien.closest('.section-strongminds-hero')?.matches(':first-child');
-      lien.setAttribute('href', estBanniere ? 'tel:+237670069084' : 'mailto:sos.smb5@gmail.com');
+      lien.setAttribute('href', estBanniere ? 'tel:+237670069084' : '/don');
       lien.removeAttribute('target');
     }
   }

@@ -13,6 +13,7 @@ import { appliquerImages } from './contenus/appliquerImages';
 import './styles/tailwind-migration.css';
 import './styles/logo-sos.css';
 import './styles/cadrage-hero.css';
+import './styles/cadres-images.css';
 
 class GardeErreur extends Component<{ children: ReactNode }, { erreur: boolean }> {
   state = { erreur: false };

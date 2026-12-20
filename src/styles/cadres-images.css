@@ -1,0 +1,44 @@
+/* Cadres des images éditoriales et des cartes. Les bannières et logos restent inchangés. */
+main :is(
+  .section-strongminds-two-column .right-column-content,
+  .section-strongminds-two-column .left-column-content,
+  .thumbnail-wrap,
+  .post-thumbnail,
+  .team-member,
+  .single-multimedia .rll-youtube-player
+) img:not(.left-flourish, .right-flourish, .play-button) {
+  --sos-cadre-epaisseur: clamp(9px, 1vw, 18px);
+  --sos-cadre-marge: clamp(5px, 0.55vw, 10px);
+  box-sizing: border-box;
+  border: var(--sos-cadre-epaisseur) solid #287544;
+  border-radius: 0;
+  padding: var(--sos-cadre-marge);
+  background-color: #14271c;
+  outline: 1px solid #b8d3bc;
+  outline-offset: calc(4px - var(--sos-cadre-epaisseur));
+}
+
+/* Les images éditoriales gardent leurs proportions naturelles. */
+main .section-strongminds-two-column :is(.right-column-content, .left-column-content) img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+}
+
+@media (max-width: 767px) {
+  main :is(
+    .section-strongminds-two-column .right-column-content,
+    .section-strongminds-two-column .left-column-content,
+    .thumbnail-wrap,
+    .post-thumbnail,
+    .team-member,
+    .single-multimedia .rll-youtube-player
+  ) img {
+    --sos-cadre-epaisseur: 9px;
+    --sos-cadre-marge: 5px;
+    outline-offset: -12px;
+  }
+}

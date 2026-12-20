@@ -1,0 +1,74 @@
+{
+  "about": {
+    "source": "https://strongminds.org/about/",
+    "canonique": "https://strongminds.org/about-mental-health-organization-strongminds/",
+    "page_sos": "/association",
+    "sha256_source": "f26ba27c82c767c11be2d7f70942a07093cb4f8b72b6a5c334b49e15d4310c19"
+  },
+  "who-we-are": {
+    "source": "https://strongminds.org/who-we-are/",
+    "canonique": "https://strongminds.org/who-we-are/",
+    "page_sos": "/association#equipe",
+    "sha256_source": "08f11aa4d4e50a919d7a71c071ca9bcbef8694251c9de70b75fd626a10a48207"
+  },
+  "depression-treatment": {
+    "source": "https://strongminds.org/depression-treatment/",
+    "canonique": "https://strongminds.org/depression-treatment/",
+    "page_sos": "/programmes",
+    "sha256_source": "64376b0e755cb1ae19966f3461d3aa99729e42ade165508860011afdcc5ab3d8"
+  },
+  "scaling-through-partnerships": {
+    "source": "https://strongminds.org/scaling-through-partnerships/",
+    "canonique": "https://strongminds.org/scaling-through-partnerships/",
+    "page_sos": "/programmes#partenariats",
+    "sha256_source": "d3b1f5a0ffedaa3ab76037d2ed66df2ebd74fde4ce91974c38e1af487af3d8a0"
+  },
+  "strongminds-faqs": {
+    "source": "https://strongminds.org/strongminds-faqs/",
+    "canonique": "https://strongminds.org/strongminds-faqs/",
+    "page_sos": "/programmes#faq",
+    "sha256_source": "d742b8bc6f6a74a530de24654f1df8dfb295859d99b74f995b33b50e63da1bbb"
+  },
+  "stories-and-updates": {
+    "source": "https://strongminds.org/stories-and-updates/",
+    "canonique": "https://strongminds.org/stories-and-updates/",
+    "page_sos": "/actualites",
+    "sha256_source": "4574b58b039c0ce4e79d1b5c4b5ae2ea608d616864d14eabdac8f515a4332488"
+  },
+  "multimedia": {
+    "source": "https://strongminds.org/multimedia/",
+    "canonique": "https://strongminds.org/multimedia/",
+    "page_sos": "/actualites#galerie",
+    "sha256_source": "741a0f45f990bf5370565c13dd125091ed6fb5c4d42f21f7900e0473cd99db24"
+  },
+  "why-mental-health": {
+    "source": "https://strongminds.org/why-mental-health/",
+    "canonique": "https://strongminds.org/why-mental-health/",
+    "page_sos": "/ressources",
+    "sha256_source": "054fead9c47cb40a0bcdf6b9007615081c1e5fba98f810d02f53070201d05ecb"
+  },
+  "evidence": {
+    "source": "https://strongminds.org/evidence/",
+    "canonique": "https://strongminds.org/evidence/",
+    "page_sos": "/ressources",
+    "sha256_source": "6493b7dfee7e275c078e519157cb8ecf030f81a074c867b7dc063cc23be535a6"
+  },
+  "donate": {
+    "source": "https://strongminds.org/donate/",
+    "canonique": "https://strongminds.org/donate/",
+    "page_sos": "/don",
+    "sha256_source": "bd9dbadbfa88b69920c9addb0f02ab1dff92f3ff3536b544f5a4f4629372ebe7"
+  },
+  "contact": {
+    "source": "https://strongminds.org/contact/",
+    "canonique": "https://strongminds.org/contact/",
+    "page_sos": "/contact",
+    "sha256_source": "5863d5b7a50d043d7ed93ab7f06a6b72b5ab30ab588c6abfb8aef2d119eb972d"
+  },
+  "strongminds-privacy-policy": {
+    "source": "https://strongminds.org/strongminds-privacy-policy/",
+    "canonique": null,
+    "page_sos": "/confidentialite",
+    "sha256_source": "a4f57e5fbd6e947e526fbffefac02b971cb0b416b747b3c4514c20c2c72f5141"
+  }
+}

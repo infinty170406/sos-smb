@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { nomComplet } from '../contenus/identite';
+import { appel, coordonneesLocales } from '../contenus/association';
 
 const groupes = [
   {
@@ -157,6 +159,35 @@ export function EnteteSite() {
   }
   return (
     <header className="site-header" data-ouvert={ouvert ? 'oui' : 'non'}>
+      <div className="bandeau-contact">
+        <div className="bandeau-contact-interieur">
+          <Link className="nom-association" to="/" onClick={() => basculer(false)}>
+            {nomComplet}
+          </Link>
+          <div className="liens-contact">
+            {coordonneesLocales.telephones.map((numero) => (
+              <a href={appel(numero)} key={numero} aria-label={'Appeler le ' + numero}>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                >
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.7 9.8a16 16 0 0 0 6.5 6.5l1.3-1.3a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.7 2Z" />
+                </svg>
+                {numero}
+              </a>
+            ))}
+            <a href={coordonneesLocales.whatsapp} target="_blank" rel="noreferrer">
+              WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+            <Link to="/contact">
+              Contact <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </div>
       <a href="#main" className="button screen-reader-text button-primary">
         Aller au contenu
       </a>

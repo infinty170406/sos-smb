@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { pages, type Chemin } from '../contenus/metadonnees';
+import { nomComplet } from '../contenus/identite';
 import type { Article } from '../services/modeles';
 
 function metadata(nom: string, valeur: string) {
@@ -32,7 +33,7 @@ export function DocumentSite({
     const [nom, description] = publication
       ? [publication.titre, publication.resume]
       : pages[chemin as Chemin] || ['Page introuvable', 'Cette page est indisponible.'];
-    document.title = accueil ? 'SOS SMB — ' + nom : nom + ' — SOS SMB';
+    document.title = accueil ? nomComplet : nom + ' — ' + nomComplet;
     metadata('description', description);
     metadata('og:title', document.title);
     metadata('og:description', description);

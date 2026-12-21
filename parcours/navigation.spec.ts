@@ -17,6 +17,7 @@ const routes = [
 for (const width of [390, 820, 1440]) {
   test('Navigation, médias et accessibilité à ' + width + ' px', async ({ page, baseURL }) => {
     test.setTimeout(90000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height: 900 });
     const erreurs: string[] = [];
     page.on('pageerror', (e) => erreurs.push(e.message));
@@ -170,4 +171,41 @@ test('Le bandeau et la palette restent adaptés aux trois formats', async ({ pag
     if (width === 1440) expect(panneau.largeur).toBeLessThan(width / 2);
     await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(40, 117, 68)');
   }
+});
+
+test('Identité, coordonnées et réduction des mouvements', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 390, 820, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const bandeau = page.locator('.bandeau-contact');
+    await expect(
+      bandeau.getByRole('link', { name: 'SOS SANTÉ MENTALE ET BIEN-ÊTRE POUR TOUS' }),
+    ).toBeVisible();
+    await expect(bandeau.getByRole('link', { name: 'Appeler le 670 069 084' })).toHaveAttribute(
+      'href',
+      'tel:+237670069084',
+    );
+    await expect(bandeau.getByRole('link', { name: 'WhatsApp' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await expect(page.locator('.apparition-en-attente')).toHaveCount(0);
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+    await expect(page).toHaveTitle(/SOS SANTÉ MENTALE ET BIEN-ÊTRE POUR TOUS/);
+  }
+});
+test('Les sections apparaissent au défilement', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const sections = page.locator('.apparition-en-attente');
+  await expect.poll(() => sections.count()).toBeGreaterThan(0);
+  const section = await sections.last().elementHandle();
+  if (!section) throw new Error('Section absente');
+  await section.evaluate((el) =>
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'instant' }),
+  );
+  await expect
+    .poll(() => section.evaluate((el) => el.classList.contains('apparition-en-attente')))
+    .toBe(false);
 });

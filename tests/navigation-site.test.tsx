@@ -24,6 +24,10 @@ describe('navigation SOS SMB', () => {
       'mentions-legales',
     ])
       expect(html).toContain('href="/' + url);
+    expect(html).toContain('SOS SANTÉ MENTALE ET BIEN-ÊTRE POUR TOUS');
+    expect(html).toContain('href="tel:+237670069084"');
+    expect(html).toContain('href="tel:+237691301464"');
+    expect(html).toContain('https://wa.me/237670069084');
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain('aria-controls="slideout-menu"');
   });

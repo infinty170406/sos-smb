@@ -11,6 +11,10 @@ import './styles/logo-sos.css';
 import './styles/cadrage-hero.css';
 import './styles/cadres-images.css';
 import './styles/interactions.css';
+import './styles/mouvements.css';
+import { activerAnimations } from './site/animations';
+
+activerAnimations();
 
 const InterfacesPubliques = lazy(() =>
   import('./pages/InterfacesPubliques').then((module) => ({ default: module.InterfacesPubliques })),

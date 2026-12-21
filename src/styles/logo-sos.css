@@ -6,7 +6,7 @@
   max-width: 100%;
   object-fit: cover;
   object-position: center;
-  background: #fff;
+  background: var(--tw-color-sos-creme);
   border-radius: 8px;
 }
 .site-header .slideout-menu .logo-sos,

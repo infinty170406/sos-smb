@@ -15,7 +15,7 @@ footer#site-footer .social-icons {
   margin-bottom: 58px;
 }
 footer#site-footer .social-icons a {
-  color: #ffca5a;
+  color: var(--tw-color-sos-creme);
   margin-right: 10px;
 }
 footer#site-footer .bottom-footer-left {
@@ -64,7 +64,7 @@ footer#site-footer .bottom-footer-right ul:not(.sub-menu) > li > a {
   display: block;
   margin-bottom: 22px;
   font-family: 'Prompt', sans-serif;
-  color: #ffca5a;
+  color: var(--tw-color-sos-creme);
   letter-spacing: 0.04em;
   font-size: 18px;
   font-weight: 700;
@@ -91,7 +91,7 @@ footer#site-footer #credits .footer-right {
   margin-top: 50px;
 }
 footer#site-footer #credits .footer-right a {
-  color: #ffca5a;
+  color: var(--tw-color-sos-creme);
   text-decoration: underline;
 }
 @media (max-width: 767px) {

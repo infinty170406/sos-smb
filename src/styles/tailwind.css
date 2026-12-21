@@ -9,7 +9,10 @@
   --color-sos-vert: #287544;
   --color-sos-fonce: #174b35;
   --color-sos-clair: #dcebdc;
-  --color-sos-or: #f4b438;
+  --color-sos-bleu: #0288d1;
+  --color-sos-violet: #7b1fa2;
+  --color-sos-creme: #f9fbe7;
+  --color-sos-bleu-texte: #01579b;
 }
 @source "../fonctionnalites";
 @source "../composants";

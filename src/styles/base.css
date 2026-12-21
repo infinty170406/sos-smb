@@ -146,7 +146,7 @@ input[type='password'],
 textarea,
 select {
   padding: 10px;
-  background-color: #fff;
+  background-color: var(--tw-color-sos-creme);
   border: 1px solid #f1f1f1;
   border-radius: 0;
   box-shadow: none;
@@ -227,7 +227,7 @@ input[type='button'] {
   display: inline-block;
   padding: 20px 60px 17px 60px;
   color: var(--tw-color-sos-fonce);
-  background-color: var(--tw-color-sos-or);
+  background-color: var(--tw-color-sos-bleu);
   border: none;
   cursor: pointer;
   box-sizing: border-box;
@@ -282,7 +282,7 @@ input[type='reset'].button-green:focus,
 input[type='button'].button-green:hover,
 input[type='button'].button-green:focus {
   color: #fff;
-  background-color: var(--tw-color-sos-or);
+  background-color: var(--tw-color-sos-bleu);
 }
 .button.button-primary,
 button.button-primary,
@@ -309,7 +309,7 @@ input[type='button'].button-primary:focus {
 }
 .yellow-bebas {
   font-family: 'Bebas Neue', sans-serif;
-  color: var(--tw-color-sos-or);
+  color: var(--tw-color-sos-bleu);
   text-decoration: none;
 }
 button,
@@ -335,7 +335,7 @@ code {
   padding: 2px 10px;
   font-size: 90%;
   white-space: nowrap;
-  background: #f6f6f6;
+  background: var(--tw-color-sos-creme);
   border: 1px solid #e1e1e1;
   border-radius: 4px;
 }

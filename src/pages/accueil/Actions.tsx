@@ -83,8 +83,9 @@ export function Actions() {
                 <p className="tw:text-center">
                   <span className="color-black">
                     SOS SMB encourage l’inclusion, l’éducation à la santé sexuelle et reproductive
-                    et la lutte contre les violences basées sur le genre, notamment par
-                    l’autonomisation des jeunes et des filles.
+                    et la lutte contre les{' '}
+                    <span className="titre-dignite">violences basées sur le genre</span>, notamment
+                    par l’autonomisation des jeunes et des filles.
                   </span>
                 </p>
                 <p className="tw:text-center">

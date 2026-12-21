@@ -35,7 +35,7 @@
   margin: 0;
 }
 .block-sos-divided-columns.bg-sos a {
-  color: var(--tw-color-sos-or) !important;
+  color: var(--tw-color-sos-bleu) !important;
 }
 .block-sos-divided-columns .divided-columns.carousel-no {
   display: flex;
@@ -70,7 +70,7 @@
 @media (max-width: 1023px) {
   .block-sos-divided-columns .divided-columns.carousel-no.two-columns div {
     border-right: 0 !important;
-    border-bottom: 3px solid var(--tw-color-sos-or) !important;
+    border-bottom: 3px solid var(--tw-color-sos-bleu) !important;
     margin-bottom: 30px;
   }
   .block-sos-divided-columns .divided-columns.carousel-no.two-columns div:last-of-type {
@@ -85,7 +85,7 @@
 @media (max-width: 1023px) {
   .block-sos-divided-columns .divided-columns.carousel-no.three-columns div {
     border-right: 0 !important;
-    border-bottom: 3px solid var(--tw-color-sos-or) !important;
+    border-bottom: 3px solid var(--tw-color-sos-bleu) !important;
     margin-bottom: 30px;
   }
   .block-sos-divided-columns .divided-columns.carousel-no.three-columns div:last-of-type {
@@ -203,12 +203,12 @@
   }
 }
 .block-sos-divided-columns.divider-color-bg-yellow .single-column {
-  border-right: 3px solid var(--tw-color-sos-or) !important;
+  border-right: 3px solid var(--tw-color-sos-bleu) !important;
 }
 @media (max-width: 767px) {
   .block-sos-divided-columns.divider-color-bg-yellow div.single-column {
     border-right: 0 !important;
-    border-bottom: 3px solid var(--tw-color-sos-or) !important;
+    border-bottom: 3px solid var(--tw-color-sos-bleu) !important;
   }
   .block-sos-divided-columns.divider-color-bg-yellow div.single-column:last-of-type {
     border-bottom: none !important;

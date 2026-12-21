@@ -130,7 +130,10 @@ export function Presentation() {
             </div>
             <div className="divided-columns four-columns carousel-no">
               {axes.map(({ titre, texte, vers }) => (
-                <div className="single-column" key={titre}>
+                <div
+                  className={titre === 'plaidoyer' ? 'single-column axe-dignite' : 'single-column'}
+                  key={titre}
+                >
                   <p>
                     <span className="font-bebas color-white font-size-35">{titre}</span>
                   </p>

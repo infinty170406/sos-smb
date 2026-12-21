@@ -30,7 +30,7 @@
 }
 .section-sos-team .team-category {
   margin-bottom: 60px;
-  border-bottom: 3px solid var(--tw-color-sos-or);
+  border-bottom: 3px solid var(--tw-color-sos-bleu);
   padding-bottom: 80px;
   margin-bottom: 80px;
 }
@@ -114,7 +114,7 @@
   transition: all 0.3s ease-in-out;
 }
 .section-sos-team .team-category a:hover {
-  color: var(--tw-color-sos-or);
+  color: var(--tw-color-sos-bleu);
 }
 .section-sos-team .team-category.leadership-category img {
   border-radius: 50%;

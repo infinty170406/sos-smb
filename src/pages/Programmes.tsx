@@ -99,7 +99,7 @@ export function Programmes({ intro }: { intro?: string }) {
       <Carrousel cartes={cartesProgrammes} nom="Nos programmes" />
       <Texte fond="sos" large id="partenariats">
         <h2>
-          <span className="font-size-50 color-white">{partenariats.titre}</span>
+          <span className="font-size-50 color-white titre-dignite">{partenariats.titre}</span>
         </h2>
         <p>{partenariats.textes[0]}</p>
         <ul>

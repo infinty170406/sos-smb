@@ -95,7 +95,7 @@ main#main {
   font-size: 16px;
 }
 #linkbar ul.nav-list > li.highlight {
-  background-color: var(--tw-color-sos-or);
+  background-color: var(--tw-color-sos-bleu);
   font-weight: 700;
   padding-left: 30px;
   padding-right: 30px;
@@ -109,7 +109,7 @@ main#main {
 }
 #linkbar ul.nav-list > li:hover {
   padding-top: 15px;
-  border-bottom: 15px solid var(--tw-color-sos-or);
+  border-bottom: 15px solid var(--tw-color-sos-bleu);
 }
 #linkbar ul.nav-list > li:hover ul {
   display: block;
@@ -126,7 +126,7 @@ main#main {
   position: relative;
 }
 .nav-menu li.menu-item-has-children:hover > :is(a, button) {
-  color: var(--tw-color-sos-or) !important;
+  color: var(--tw-color-sos-bleu) !important;
 }
 .nav-menu li.menu-item-has-children > :is(a, button):after {
   content: '';
@@ -165,7 +165,7 @@ main#main {
   visibility: hidden;
   text-align: center;
   margin: 0;
-  background: #fff;
+  background: var(--tw-color-sos-creme);
   transform: translateX(-50%);
   animation-fill-mode: forwards;
 }
@@ -177,13 +177,13 @@ main#main {
   padding-bottom: 10px !important;
 }
 .nav-menu li.menu-item-has-children .sub-menu li a:hover {
-  color: var(--tw-color-sos-or) !important;
+  color: var(--tw-color-sos-bleu) !important;
 }
 .nav-menu li.menu-item-has-children .sub-menu li:last-of-type a {
   padding-bottom: 0 !important;
 }
 .nav-menu li.menu-item-has-children .sub-menu .sub-menu {
-  background-color: var(--tw-color-sos-or) !important;
+  background-color: var(--tw-color-sos-bleu) !important;
   left: calc(50% + 250px);
   top: -20px;
 }
@@ -291,7 +291,7 @@ main#main {
 #slideout-menu .close-lines2 {
   width: 30px;
   display: block;
-  background-color: #fff;
+  background-color: var(--tw-color-sos-creme);
   height: 2px;
   position: relative;
   transition: transform 300ms ease;
@@ -315,7 +315,7 @@ main#main {
 }
 #slideout-menu ul :is(a, button) {
   text-decoration: none;
-  color: var(--tw-color-sos-or);
+  color: var(--tw-color-sos-bleu);
   display: inline-block;
   margin-top: 5px;
   margin-bottom: 5px;
@@ -327,7 +327,7 @@ main#main {
   font-weight: 700;
 }
 #slideout-menu ul li.highlight a {
-  background-color: var(--tw-color-sos-or);
+  background-color: var(--tw-color-sos-bleu);
   color: var(--tw-color-sos-fonce);
   padding: 8px 16px;
   display: inline-block;
@@ -365,7 +365,7 @@ button#slideout-trigger {
   display: none;
   text-align: center;
   line-height: 4.5;
-  background-color: var(--tw-color-sos-or);
+  background-color: var(--tw-color-sos-bleu);
   padding: 15px 10px;
   overflow: hidden;
   font-size: 10px;
@@ -399,7 +399,7 @@ span.visually-hidden {
   height: 2px;
   top: 6px;
   position: relative;
-  background-color: #fff;
+  background-color: var(--tw-color-sos-creme);
 }
 #slideout-bar:before,
 #slideout-bar:after {
@@ -408,7 +408,7 @@ span.visually-hidden {
   width: 30px;
   height: 2px;
   position: relative;
-  background-color: #fff;
+  background-color: var(--tw-color-sos-creme);
 }
 #slideout-bar:before {
   bottom: 8px;

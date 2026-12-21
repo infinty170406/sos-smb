@@ -14,10 +14,10 @@
   border: 0;
 }
 .bg-white {
-  background-color: #fff !important;
+  background-color: var(--tw-color-sos-creme) !important;
 }
 .bg-yellow {
-  background-color: var(--tw-color-sos-or) !important;
+  background-color: var(--tw-color-sos-bleu) !important;
 }
 .bg-black {
   background-color: #46574a !important;

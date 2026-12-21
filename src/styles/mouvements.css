@@ -141,8 +141,12 @@
   }
 }
 @media (max-width: 1249px) {
-  .site-header #slideout-trigger { top: 79px; }
+  .site-header #slideout-trigger {
+    top: 79px;
+  }
 }
 @media (max-width: 767px) {
-  .site-header #slideout-trigger { top: 86px; }
+  .site-header #slideout-trigger {
+    top: 86px;
+  }
 }

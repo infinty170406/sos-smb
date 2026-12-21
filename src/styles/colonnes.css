@@ -40,7 +40,7 @@
 }
 .section-sos-two-column .two-columns-text .right-column {
   width: calc(21% + 70px);
-  border-left: 3px solid var(--tw-color-sos-or);
+  border-left: 3px solid var(--tw-color-sos-bleu);
   padding-left: 70px;
   display: flex;
   align-items: center;
@@ -57,7 +57,7 @@
   .section-sos-two-column .two-columns-text .right-column {
     width: 100%;
     padding-left: 0;
-    border-top: 3px solid var(--tw-color-sos-or);
+    border-top: 3px solid var(--tw-color-sos-bleu);
     border-left: none;
     padding-top: 60px;
     padding-bottom: 0;
@@ -361,5 +361,5 @@
 }
 .section-sos-single-column .bg-sos a:not(.button),
 .section-sos-single-column .bg-forest a:not(.button) {
-  color: var(--tw-color-sos-or);
+  color: var(--tw-color-sos-bleu);
 }

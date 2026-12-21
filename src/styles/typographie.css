@@ -84,7 +84,7 @@ p {
 }
 #content-wrapper ul li::before {
   content: '•';
-  color: var(--tw-color-sos-or);
+  color: var(--tw-color-sos-bleu);
   font-size: 40px;
   position: absolute;
   left: 0;
@@ -100,7 +100,7 @@ p {
   color: #fff;
 }
 .color-yellow {
-  color: var(--tw-color-sos-or);
+  color: var(--tw-color-sos-bleu);
 }
 .color-green {
   color: var(--tw-color-sos-vert);

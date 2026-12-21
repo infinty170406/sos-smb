@@ -12,6 +12,7 @@ import './styles/cadrage-hero.css';
 import './styles/cadres-images.css';
 import './styles/interactions.css';
 import './styles/mouvements.css';
+import './styles/palette.css';
 import { activerAnimations } from './site/animations';
 
 activerAnimations();

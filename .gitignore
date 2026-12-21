@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+!.env.exemple
+*.log
+*.tsbuildinfo
+.DS_Store
+.vscode/
+.idea/
+.openai/
+.sites-runtime/
+
+test-results/
+playwright-report/

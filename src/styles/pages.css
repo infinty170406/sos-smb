@@ -1,0 +1,69 @@
+@reference "./tailwind.css";
+.sos-pages .video-left-link img,
+.sos-pages .photo-galerie img {
+  @apply tw:block tw:size-full tw:object-cover;
+}
+.sos-pages .photo-galerie {
+  overflow: hidden;
+}
+.sos-pages .sos-formulaire {
+  @apply tw:grid tw:gap-[18px] tw:border-0 tw:p-0 tw:m-0 tw:min-w-0;
+}
+.sos-pages .sos-formulaire label,
+.sos-pages .sos-filtres label {
+  @apply tw:grid tw:gap-[6px];
+}
+.sos-pages .sos-formulaire .sos-case {
+  @apply tw:flex tw:gap-[10px] tw:items-baseline;
+}
+.sos-pages .sos-formulaire input:not([type='checkbox']),
+.sos-pages .sos-formulaire textarea,
+.sos-pages .sos-formulaire select,
+.sos-pages .sos-filtres input,
+.sos-pages .sos-filtres select {
+  border: 1px solid #91aa96;
+  @apply tw:p-[12px] tw:bg-white tw:text-[#243b2d] tw:rounded-[4px] tw:w-full;
+  font: inherit;
+}
+.sos-pages .sos-filtres {
+  @apply tw:my-[24px] tw:flex tw:flex-wrap tw:gap-[16px];
+}
+.sos-pages .sos-bouton {
+  @apply tw:text-sos-fonce tw:bg-white tw:border tw:border-solid tw:border-sos-vert tw:rounded-[4px] tw:py-[10px] tw:px-[18px] tw:cursor-pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.sos-pages .sos-bouton[aria-pressed='true'],
+.sos-pages .sos-bouton:hover {
+  color: white;
+  background: var(--tw-color-sos-vert);
+}
+.sos-pages .sos-choix {
+  @apply tw:flex tw:flex-wrap tw:gap-[12px] tw:my-[20px];
+}
+.sos-pages details {
+  border-bottom: 1px solid #b6cbb8;
+  padding: 16px 0;
+}
+.sos-pages summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sos-pages .bg-sos :is(p, li) {
+  color: white;
+}
+.sos-pages .sous-titre-legal {
+  font-size: 2.2rem;
+  margin: 1.5em 0 0.5em;
+}
+.sos-pages .titre-banniere {
+  margin: 0 0 0.67em;
+  line-height: 1.2;
+}
+.sos-pages .photo-galerie {
+  aspect-ratio: 3/2;
+}
+.sos-pages .archive-header {
+  overflow-wrap: anywhere;
+}

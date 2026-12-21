@@ -1,0 +1,99 @@
+.all-posts.archive-all-posts .post {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  gap: 65px;
+  margin-bottom: 65px;
+}
+@media (max-width: 1080px) {
+  .all-posts.archive-all-posts .post {
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .all-posts.archive-all-posts .post {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+.all-posts.archive-all-posts .post-thumbnail {
+  flex: 0 0 250px;
+  height: auto;
+}
+@media (max-width: 1080px) {
+  .all-posts.archive-all-posts .post-thumbnail {
+    flex: 0 0 200px;
+  }
+}
+.all-posts.archive-all-posts .post-thumbnail img {
+  width: 100%;
+  height: auto;
+}
+.all-posts.archive-all-posts .post-content {
+  flex: 1;
+  padding-right: 75px;
+}
+.all-posts.archive-all-posts .read-more-button {
+  flex: 0 1 auto;
+}
+.all-posts.archive-all-posts h2.post-title {
+  font-size: 35px;
+  font-family: 'Bebas Neue', sans-serif;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .all-posts.archive-all-posts h2.post-title {
+    margin-bottom: 10px;
+  }
+}
+.all-posts.archive-all-posts h2.post-title a {
+  color: var(--tw-color-sos-vert);
+  text-decoration: none;
+}
+.all-posts.archive-all-posts .post-excerpt {
+  font-size: 22px;
+}
+.section-sos-multimedia {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+@media (max-width: 767px) {
+  .section-sos-multimedia {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+.section-sos-multimedia .multimedia-container .single-multimedia {
+  width: calc(50% - 40px);
+  float: right;
+  margin-bottom: 40px;
+}
+@media (max-width: 1350px) {
+  .section-sos-multimedia .multimedia-container .single-multimedia {
+    width: calc(50% - 20px);
+  }
+}
+@media (max-width: 767px) {
+  .section-sos-multimedia .multimedia-container .single-multimedia {
+    width: 100%;
+    float: none;
+    clear: both;
+  }
+}
+.section-sos-multimedia .multimedia-container .single-multimedia:nth-of-type(2n + 1) {
+  clear: both;
+  float: left;
+}
+.section-sos-multimedia .multimedia-container .single-multimedia iframe {
+  width: 100%;
+}
+.section-sos-multimedia .multimedia-container .single-multimedia h2 {
+  font-size: 35px;
+  color: var(--tw-color-sos-vert);
+}
+.section-sos-multimedia .multimedia-container .single-multimedia .text-under-video {
+  font-size: 22px;
+  margin-top: 20px;
+}

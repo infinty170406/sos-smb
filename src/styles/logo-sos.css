@@ -1,0 +1,36 @@
+/* Le logo actuel reste lisible sur les fonds de la direction de référence. */
+.site-header .logo-sos,
+.site-footer .logo-sos {
+  width: 156px !important;
+  height: 70px !important;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: var(--tw-color-sos-creme);
+  border-radius: 8px;
+}
+.site-header .slideout-menu .logo-sos,
+.site-footer .logo-sos {
+  width: 210px !important;
+  height: 94px !important;
+}
+@media (max-width: 767px) {
+  .site-header .logo-sos {
+    width: 122px !important;
+    height: 55px !important;
+  }
+}
+
+/* Couleur des contrôles natifs et du focus clavier. */
+:root {
+  accent-color: var(--tw-color-sos-vert);
+}
+:focus-visible {
+  outline-color: var(--tw-color-sos-vert);
+}
+
+/* Les illustrations restent dans leurs cadres sans navigation au clic. */
+.video-left-link,
+.video-left-link img {
+  cursor: default !important;
+}

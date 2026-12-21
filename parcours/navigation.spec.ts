@@ -111,6 +111,33 @@ test('La première visite de la FAQ depuis le menu mobile atteint son ancre', as
   await expect(page).toHaveURL('/');
 });
 
+test('Le menu mobile glisse en plein écran et respecte les mouvements réduits', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const bouton = page.locator('#slideout-trigger');
+  const panneau = page.locator('#slideout-menu');
+  await expect(panneau).toHaveAttribute('aria-hidden', 'true');
+  expect(await panneau.evaluate((el) => (el as HTMLElement).inert)).toBe(true);
+  await expect(panneau).toHaveCSS('transition-duration', '0.35s, 0s');
+  await bouton.click();
+  await expect(page.locator('#nav-close')).toBeFocused();
+  await expect(panneau).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  const dimensions = await panneau.boundingBox();
+  expect(dimensions?.width).toBe(390);
+  expect(dimensions?.height).toBe(844);
+  await page.keyboard.press('Escape');
+  await expect(bouton).toBeFocused();
+  await expect(panneau).toHaveAttribute('aria-hidden', 'true');
+  await expect(panneau).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(panneau).toHaveCSS('transition-duration', '0s');
+  await bouton.click();
+  await expect(panneau).toBeVisible();
+  await page.locator('#nav-close').click();
+  await expect(panneau).toBeHidden();
+});
+
 test('Menu utilisable au clavier et carrousel progressif', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');

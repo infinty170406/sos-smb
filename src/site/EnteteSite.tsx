@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { nomComplet } from '../contenus/identite';
 import { appel, coordonneesLocales } from '../contenus/association';
@@ -117,13 +117,17 @@ export function EnteteSite() {
   const [ouvert, basculer] = useState(false);
   const commande = useRef<HTMLButtonElement>(null);
   const quitter = useRef<HTMLButtonElement>(null);
+  const panneau = useRef<HTMLDivElement>(null);
   const { pathname, hash } = useLocation();
   useEffect(() => {
     basculer(false);
   }, [pathname, hash]);
+  useLayoutEffect(() => {
+    if (panneau.current) panneau.current.inert = !ouvert;
+  }, [ouvert]);
   useEffect(() => {
     if (!ouvert) return;
-    quitter.current?.focus();
+    quitter.current?.focus({ preventScroll: true });
     const format = window.matchMedia('(min-width:1250px)');
     function fermer() {
       basculer(false);
@@ -214,15 +218,10 @@ export function EnteteSite() {
           </div>
         </div>
       </div>
-      {ouvert && (
-        <div
-          className="tw:fixed tw:inset-0 tw:z-[10000] tw:bg-black/40"
-          onClick={fermer}
-          aria-hidden="true"
-        />
-      )}
+      <div className="voile-menu" onClick={fermer} aria-hidden="true" />
       <div
         id="slideout-menu"
+        ref={panneau}
         aria-hidden={!ouvert}
         role="dialog"
         aria-modal="true"

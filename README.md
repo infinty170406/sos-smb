@@ -1,59 +1,71 @@
-# SOS SMB
+# SOS SMB — La lumière qui reste
 
-Site public de SOS Santé Mentale et Bien-Être pour Tous. Le projet utilise React 18, TypeScript en mode strict, React Router, Tailwind CSS 4 et Vite.
+Refonte du site public de SOS Santé Mentale et Bien-Être pour Tous.
+React 19 · Vite · Tailwind CSS 4 · React Router · Lucide · Axios.
 
-## Démarrage local
+## Installation et lancement
 
-Utiliser Node.js 24 et npm. Depuis la racine du dépôt, installer les dépendances verrouillées puis démarrer Vite.
+Node.js 22.12+ ou 24 recommandé.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Le fichier `index.html` initialise l’application. Les pages sont rendues par React. Les polices, les photos et la vidéo de présentation sont servies localement.
-
-## Vérifications
-
-Installer Chromium une fois puis lancer les contrôles avec les variables de démonstration du dépôt. Le navigateur de test ne doit pas envoyer de données réelles à une API.
+Ouvrir l'adresse affichée par Vite (habituellement http://localhost:5173).
 
 ```bash
-npx playwright install --with-deps chromium
-npm run verifier
-npm audit
+npm run lint
+npm run build
+npm run preview
 ```
 
-| Commande | Vérification |
-| --- | --- |
-| `npm run lint` | ESLint, TypeScript et règles des hooks React |
-| `npm run build` | Typage et compilation de production vers `dist/` |
-| `npm test` | Tests unitaires et contrats simulés avec Vitest |
-| `npm run couverture` | Couverture des tests Vitest par V8 |
-| `npm run parcours` | Scénarios Playwright sur la dernière compilation et contrôles axe-core |
-| `npm run preview` | Prévisualisation locale avec les en-têtes de sécurité de Vercel |
+Le dossier `dist/` inclus contient également le build de production. Sur un hébergement
+statique, configurer le fallback SPA vers `index.html`. Les fichiers Docker,
+Nginx et Railway d'origine sont conservés.
 
-Le navigateur de test peut aussi être choisi avec `CHROMIUM_PATH`. La configuration d’intégration continue se trouve dans `.github/workflows/verification.yml`.
+## Direction artistique
 
-## Où intervenir
+- Base : crème #F9FBE7 ; vert Espoir #2E7D32 et verts profonds ; accents Bleu Sérénité #0288D1 et Violet Dignité #7B1FA2.
+- Répartition 60/30/10 comme guide éditorial, et non quota de pixels.
+- Tokens Fibonacci : 3, 5, 8, 13, 21, 34, 55, 89, 144, 233 px, adaptés par clamp() aux tailles d'écran.
+- Fraunces (titres) et Manrope (textes, police locale fournie).
+- Photographies et ressources visuelles réutilisées depuis l'archive d'origine.
+- Accueil en chapitres : rencontre, accompagnement, actions, confiance et engagement.
+- Séquence sticky avec changement de photographie au défilement, en CSS et React natifs ; pas de blocage du scroll, alternative verticale sur mobile ou mouvement réduit.
+- Nouvelle navigation et nouveaux héros éditoriaux communs ; toutes les pages métier héritent des tokens et des styles globaux.
+- Le splash vidéo d'origine est conservé mais désactivé : voir `src/App.jsx` pour le réactiver.
 
-| Répertoire | Responsabilité |
-| --- | --- |
-| `src/site/` | En-tête, pied de page, métadonnées, déplacements du focus et ancres |
-| `src/pages/` | Accueil, association, programmes, catalogues, articles, contact, don et informations légales |
-| `src/composants/` | Bannières, colonnes, grilles et carrousel partagés |
-| `src/fonctionnalites/` | Formulaires, consentement, filtres, mentions, FAQ et montants |
-| `src/contenus/` | Textes, articles, catalogue de photographies et coordonnées locales |
-| `src/services/` | Contrat TypeScript, validation des réponses et accès HTTP |
-| `src/styles/` | Thème Tailwind préfixé `tw:`, mise en page et adaptations aux écrans |
-| `tests/` et `parcours/` | Tests unitaires et scénarios navigateur |
+## Structure
 
-## Configuration de publication
+- `src/styles/premium.css` : grille, typographie, tokens, composants globaux.
+- `src/styles/editorial.css` : accueil narratif et responsive.
+- `src/pages/HomePage.jsx` : accueil, recherche des axes, ressources, boutique, respiration.
+- `src/components/ui/PageHero.jsx` : composition éditoriale partagée.
+- `src/components/ui/BreathingWidget.jsx` : timer et contrôles.
+- `src/i18n/` et `src/data/siteContent.js` : données d'origine et traductions.
+- `src/services/api.js` : points de raccordement backend existants.
 
-Copier `.env.exemple` vers `.env.local` uniquement pour personnaliser l’installation. Chaque variable commençant par `VITE_` est publique et intégrée à la compilation. Recompiler après modification.
+## Routes préservées
 
-- Renseigner `VITE_URL_SITE` avec l’origine HTTPS du domaine officiel, sans chemin. Sur Vercel en production, le domaine de production fourni par la plateforme sert de repli. La compilation génère alors `robots.txt` et `sitemap.xml`. Les aperçus Vercel et les compilations sans domaine demandent la désindexation.
-- Laisser `VITE_API_URL` vide pour utiliser les contenus locaux et préparer les brouillons dans la messagerie de la personne. La transmission en ligne nécessite le serveur décrit dans [le contrat d’API](documentation/API.md).
-- Renseigner `VITE_ORIGINES_IMAGES` avec les seules origines HTTPS autorisées pour les photos du serveur, séparées par des virgules. Par défaut, seules les photos locales sont acceptées.
-- Chaque moyen de don requiert le numéro vérifié et le nom du bénéficiaire. Sans cette paire, le site invite à contacter l’association. Le site ne traite aucun paiement.
+Accueil `/`, à propos `/qui-sommes-nous`, programmes `/programmes`,
+actualités `/actualites`, article `/article/:slug`, ressources `/s-informer`,
+détail ressource `/s-informer/:slug`, contact `/contact`,
+bénévolat `/benevolat`, dons `/faire-un-don`, boutique `/boutique`,
+mentions légales `/mentions-legales`, confidentialité `/confidentialite`,
+et 404.
 
-Consulter [les vérifications de mise en ligne](documentation/SUIVI.md) et [les sources des photographies](documentation/PHOTOGRAPHIES.md).
+## Limites et raccordement
+
+Aucun backend, paiement ou envoi automatique de formulaires n'a été activé.
+Les formulaires préparent des messages WhatsApp ou e-mail, avec validation et
+consentement. Le panier persiste dans le navigateur et prépare une commande ;
+le don reste un parcours de contact. Aucun numéro, témoignage ou chiffre
+institutionnel n'est ajouté. Les illustrations photographiques d'origine ne
+sont pas présentées comme des témoignages de bénéficiaires vérifiés.
+
+Le code d'origine des pages métier est préservé ; la refonte spécifique complète
+concerne l'accueil, les composants globaux, les héros des pages et le minuteur.
+Un audit WCAG complet et les essais de production du backend restent à réaliser.
+
+Voir `VALIDATION.md` pour le relevé des vérifications effectuées.
